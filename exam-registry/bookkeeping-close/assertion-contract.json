@@ -1,0 +1,54 @@
+{
+  "skillId": "bookkeeping-close",
+  "displayName": "bookkeeping-close",
+  "description": "BankGPT bookkeeping skill for small and midsize businesses. Categorizes bank and card transactions, reconciles statements against the ledger, and prepares a month-end close package for the accountant. Use for \"BankGPT bookkeeping\", \"BankGPT bank reconciliation\", \"BankGPT month-end close\", and equivalent requests about uncategorized expenses, balances that do not match, or closing the books. Also applies when the user shares a QuickBooks Online or Xero export or bank statement CSV. Supports bank CSV/OFX, Mercury exports, and available QuickBooks, Xero, or Mercury connectors. Reports unexplained differences without forcing balances to agree.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:bookkeeping-close"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

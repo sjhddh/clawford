@@ -1,0 +1,54 @@
+{
+  "skillId": "wirecat-tg",
+  "displayName": "Tg Cli",
+  "description": "Read, search and send in the owner's personal Telegram account through tg. Use when the request is about Telegram: a named Telegram chat, group, channel, bot or contact, what someone said or sent there, sending, editing or deleting something in Telegram, setting up or logging in to Telegram, or syncing its history. For a Telegram question, read this skill first, then start with tg <profile> search conversations \"<the question>\" --like \"<a reply that would answer it>\"; read around a hit with tg <profile> messages context <hit ref>.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wirecat-tg"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

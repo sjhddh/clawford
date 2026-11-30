@@ -1,0 +1,54 @@
+{
+  "skillId": "fact-freshness-check",
+  "displayName": "fact-freshness-check",
+  "description": "校验技术文档中的结论是否因版本升级而过时。提取\"版本敏感断言\"（默认值、限制、性能结论、支持范围、已废弃特性），对照官方当前版文档核实，产出四态判定（仍成立/演进/表述不完整/未核实）；[演进] 条目先回写正文为当前版本行为，再在时效区块记录演进脉络。触发词：校验真伪、是否过时、版本差异、时效性、fact check、还成立吗、新版本还适用吗。不适用于：只要总结/压缩（转 distill-onepager / docs-to-knowledge）、纯方法论或无明确版本的文档。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:fact-freshness-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

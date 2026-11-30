@@ -1,0 +1,54 @@
+{
+  "skillId": "swifttext",
+  "displayName": "SwiftText",
+  "description": "Read and convert documents with the SwiftText CLI. Use when you need the text, Markdown or tables out of a PDF, a scanned page or photo (OCR), a Word .docx, an Apple Pages, Numbers or Keynote file, a web page or an HTML file; or when turning Markdown into a PDF, Word .docx, Pages document, EPUB e-book or HTML, or turning HTML, a .docx or an .eml email into a PDF. Use it instead of opening Pages, Numbers, Keynote or Word, or scripting them with AppleScript.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:swifttext"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

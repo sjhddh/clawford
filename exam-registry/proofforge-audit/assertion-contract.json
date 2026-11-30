@@ -1,0 +1,54 @@
+{
+  "skillId": "proofforge-audit",
+  "displayName": "ProofForge Audit",
+  "description": "Scan an AI-built app's public surface for leaked keys, open Supabase/Firebase data, exposed files, and missing security headers, then apply the first fix and verify it closed. Use when auditing an app built with Lovable, Bolt, Replit, v0, Cursor, Windsurf, Claude Code, Base44, Firebase Studio, or similar AI builders; when a user asks \"is my app leaking\", \"is my Supabase exposed\", or \"check my app before launch\"; before a launch, demo, or client handover; or after any change to database rules, row-level security, or environment variables.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:proofforge-audit"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

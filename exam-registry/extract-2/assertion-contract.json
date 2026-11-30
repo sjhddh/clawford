@@ -1,0 +1,54 @@
+{
+  "skillId": "extract-2",
+  "displayName": "Extract",
+  "description": "Reverse-engineer the design taste of any website. Given a URL, captures DOM data and screenshots via Playwright (MCP if available, standalone fallback if not), then runs a 4-step analysis pipeline to produce {domain}.md + {domain}.json with practical design tokens (colors, typography, spacing, radii, shadows, grid, motion) AND taste DNA (Trigger → Decision → Reason → Evidence → Trade-off explaining WHY the design works, with confidence scoring). Supports multi-page crawl for system-level signals and comparative mode for two-site delta analysis. Use whenever the user wants to extract a site's design system, study a competitor's visual language, port an aesthetic to a new project, or generate design guidance for an AI coding agent. Triggers on '/extract <url>', 'analyze the design of X', 'what makes X's site good', 'extract design tokens from X', 'give me X's design DNA', 'build something in the style of X', 'I want my app to feel like X', 'compare the design of X and Y', '/extract <url1> vs <url2>'. Output rejects AI slop ('clean', 'modern', 'user-friendly') in favor of concrete px/hex values and restraint trade-offs. Do NOT use for scraping data, summarizing page content, or tasks unrelated to visual design.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:extract-2"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

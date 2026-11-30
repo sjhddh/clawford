@@ -1,0 +1,49 @@
+{
+  "skillId": "skillcn-finder",
+  "displayName": "SkillCN 找 Skill",
+  "description": "帮用户从上万个中文整理过的 Agent Skill 里，按需求找到合适的 Skill 并给出安装方法（数据来自 SkillCN · allskillforcn.com，覆盖 Claude Code、Codex、OpenClaw 可用的 Skill，含国内常用的小红书、公众号、飞书、A 股等）。当用户说「有没有能做 XX 的 skill」「帮我找个 skill」「推荐几个做 PPT / 剪视频 / 写公众号的 skill」「装什么 skill 能……」，或者想扩展 AI 的能力但不知道装什么时使用。Find Agent Skills for a task from SkillCN, a Chinese-language directory of 10,000+ skills with Chinese summaries, popularity and install instructions.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:skillcn-finder"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

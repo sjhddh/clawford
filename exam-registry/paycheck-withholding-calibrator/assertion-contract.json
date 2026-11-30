@@ -1,0 +1,54 @@
+{
+  "skillId": "paycheck-withholding-calibrator",
+  "displayName": "paycheck-withholding-calibrator",
+  "description": "W-4 feedback loop from one paystub — projects the tax-year federal liability (2026-shaped brackets, standard deduction, child credits), compares it to your withholding trajectory, and names the outcome in dollars (a big refund is an interest-free loan to the IRS; a big owe risks Form 2210 penalties). Checks the 90%/100%/110% safe harbors and prints the exact W-4 fix — the per-paycheck number for Step 4(c) extra withholding or the Step 3 credit adjustment — to land on your target refund.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:paycheck-withholding-calibrator"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

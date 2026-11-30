@@ -1,0 +1,54 @@
+{
+  "skillId": "agentdata",
+  "displayName": "AgentData",
+  "description": "Crypto risk checks for agents, paid per call in USDC on Base via x402 (from $0.002, no account, no API key): memecoin risk assessments (real-asset liquidity, honeypot, sell tax, holder concentration), lending health of a wallet on Base (Aave v3, Compound v3, Moonwell, Morpho Blue) with always-on alerts, ETH and BTC prices and stablecoin pegs read from Base DEX pools, the x402 payment market measured on-chain, labelled crypto headlines, crypto text classification, the Fear & Greed index, gas prices and Base network activity, signed receipts, records anchored on Base. Every assessment that makes a prediction has a public track record. Use when the user asks about a new token's risk, how close a wallet is to liquidation, crypto headlines, market mood or gas, or wants crypto data an agent can pay for itself.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:agentdata"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

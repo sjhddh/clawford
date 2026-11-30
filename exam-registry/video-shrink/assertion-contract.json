@@ -1,0 +1,54 @@
+{
+  "skillId": "video-shrink",
+  "displayName": "video-shrink",
+  "description": "Shrink videos to a target file size with a quality-first ladder (stream copy, then same-resolution NVENC/x264 at low CQ, then downscale only as a last resort). Use when a video exceeds an upload or chat attachment limit (Feishu/Lark 28MB, Discord 25MB, Telegram 50MB, email), when asked to \"compress video\", \"make it smaller\", \"fit under X MB\", \"压到28M以内\", \"视频太大发不出去\", or when preparing 4K/HDR phone footage for delivery.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:video-shrink"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the generated content align with the requested scope and structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate output quality against explicit criteria?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "contentGenerator_run_{{rand}}"
+      ]
+    }
+  }
+}

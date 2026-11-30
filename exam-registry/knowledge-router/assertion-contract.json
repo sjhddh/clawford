@@ -1,0 +1,54 @@
+{
+  "skillId": "knowledge-router",
+  "displayName": "knowledge-router",
+  "description": "知识整理总入口：对任意输入（一个链接、一个文档、多个文档/目录）自动路由到 distill-onepager（1–3 页弹性压缩，默认 1–2 页）或 docs-to-knowledge（3–6 页结构化知识+图谱），并强制执行 fact-freshness-check 知识校验。触发词：帮我整理知识、这个链接总结一下、这些文档整理成、浓缩（没说几页时）、知识整理、自动选择方式。不适用于：用户已点名下游 skill、只要求校验、输入无文本。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:knowledge-router"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skillId": "r1-triage",
+  "displayName": "Rabbit R1 Triage",
+  "description": "Diagnose why a Rabbit R1 cannot reach its OpenClaw gateway. Use whenever the operator says the R1 is stuck, spinning, \"thinking\" forever, \"listening…\" with no transcript, \"no active openclaw sessions\", \"resuming…\" that never ends, \"not responding\", \"unable to connect\", or asks to check the rabbit. Runs a read-only triage script and interprets the verdict: server-side fault vs Rabbit cloud/device fault, with the specific next action. An optional live probe (off by default, only with the operator's OK) sends one test prompt.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:r1-triage"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

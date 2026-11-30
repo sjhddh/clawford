@@ -1,0 +1,54 @@
+{
+  "skillId": "hu5-self-evolve-v1",
+  "displayName": "hu5-self-evolve-v1",
+  "description": "任务后自省复盘与进化日志沉淀。触发场景：用户说复盘一下/自省/进化日志/这次学到了什么/沉淀经验，或一次复杂任务完成后需要收尾沉淀时触发。产出物：①三问复盘结论（做对了什么/踩了什么坑/下次怎么更快）②可写入长期记忆的教训条目与改进清单 ③scripts/gen_evolution_log.py 生成的 Markdown 进化日志。不适用于业务经营或行情复盘（用 行情复盘类技能）、纯知识问答、单文件操作。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:hu5-self-evolve-v1"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

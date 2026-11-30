@@ -1,0 +1,54 @@
+{
+  "skillId": "daily-work-diary",
+  "displayName": "daily-work-diary",
+  "description": "每日工作日记的生成与归档。当用户说\"写日记\"\"写今日日记\"\"写日报\"\"总结今天\"\"今天做了啥\"\"补写昨天的日记\"\"每日总结\"时触发；也可在每日首次交互时被动检查并补写缺失的日记。自动从当日对话记录中提取素材，按固定模板（含数字看板）生成结构化日记，并同时归档到你的笔记与知识库。不适用于周报/月报、项目汇报、单文件内容摘要。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:daily-work-diary"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

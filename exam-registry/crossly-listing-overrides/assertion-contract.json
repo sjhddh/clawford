@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-listing-overrides",
+  "displayName": "Crossly Listing overrides",
+  "description": "Tailor a Crossly listing per marketplace. Send per-platform overrides (top-level overrides or data.platformOverrides on POST /v1/listings and PATCH /v1/listings/{id}), a canonical categoryId with itemSpecifics checked against GET /v1/categories/{id}/aspects, marketplace taxonomy and required fields (GET /v1/taxonomy/{platform}/required-fields), policy preset picks (policies.shippingPresetId from GET /v1/policies), per-channel field rules (/v1/field-rules), SKU presets (/v1/sku-presets) and listing/description templates (/v1/me/templates), and read the warnings array (aspect_required_missing, aspect_unknown, ebay_field_mapped, description_truncated). Use when a listing needs eBay item specifics, an Etsy taxonomy, a Poshmark department, a different title or price on one channel, or reusable shipping/return policies.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-listing-overrides"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

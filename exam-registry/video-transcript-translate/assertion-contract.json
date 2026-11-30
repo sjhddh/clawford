@@ -1,0 +1,54 @@
+{
+  "skillId": "video-transcript-translate",
+  "displayName": "视频翻译 · 逐字稿翻译 · Video transcript translate",
+  "description": "视频翻译 · 逐字稿翻译 / Video transcript translate: read a video link and return its spoken transcript with timestamps plus a full translation — 抖音、小红书、B站 videos into English (出海 research, subtitles, sharing with a foreign team), or YouTube、TikTok、X videos into Chinese. On-screen text is read too. Use when someone wants to know exactly what a foreign-language video says, needs a translated transcript to subtitle or quote, or is studying overseas competitors' videos. No login or cookies; needs an API key for the translation (+1 credit).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:video-transcript-translate"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

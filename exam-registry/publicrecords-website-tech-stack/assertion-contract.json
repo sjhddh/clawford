@@ -1,0 +1,49 @@
+{
+  "skillId": "publicrecords-website-tech-stack",
+  "displayName": "Tech Stack Detector: Website Technology Lookup",
+  "description": "Find what any website is built with: CMS, frameworks, analytics, CDN, hosting and more. Use when the user asks to see what a website is built with (CMS, frameworks, analytics, CDN, hosting). Runs publicrecords/tech-stack-detector on Apify (pay per event, user's own Apify account).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:publicrecords-website-tech-stack"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

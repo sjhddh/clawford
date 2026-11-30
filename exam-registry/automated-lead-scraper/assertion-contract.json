@@ -1,0 +1,49 @@
+{
+  "skillId": "automated-lead-scraper",
+  "displayName": "automated-lead-scraper",
+  "description": "Extract publicly listed business contact emails (and phone numbers) from a list of company website URLs, with crash-safe checkpoint/resume. Use when the user gives websites/domains/a CSV of URLs and asks to find contact emails, build a lead list, or \"scrape these sites for emails\". Website-only, polite rate limits, no logins, no CAPTCHA bypass. Not for social networks, people search, or private data.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:automated-lead-scraper"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

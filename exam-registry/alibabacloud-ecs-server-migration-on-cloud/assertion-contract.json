@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-server-migration-on-cloud",
+  "displayName": "alibabacloud-ecs-server-migration-on-cloud",
+  "description": "Assess and troubleshoot moving workloads to and between Alibaba Cloud ECS: website and inter-server relocation, on-migration assessment, forced-migration notices, instance cloning for environment replication. Use when (customer wording): copy a server to another region; error establishing a database connection; error establishing a database connection\" after a move; instance expired, rescue my data; migrate the whole site to a new server; move my website to another ecs server; move off a virtual host; other cloud; site still loads the old server after dns change; transfer an instance to another account. Do NOT use for symptoms covered by alibabacloud-ecs-high-frequency-issues (it routes first); non-ECS products. Triggers: \"copy a server to another region\", \"migrate the whole site to a new server\", \"move my website to another ecs server\", \"site still loads the old server after dns change\", \"instance expired, rescue my data\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-server-migration-on-cloud"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

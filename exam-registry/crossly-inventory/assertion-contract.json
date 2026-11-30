@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-inventory",
+  "displayName": "crossly-inventory",
+  "description": "Manage Crossly inventory items, the physical stock behind every listing. Create, update, archive and restore items (POST /v1/inventory, PATCH /v1/inventory/{id}, costBasisCents, supplier, storage location, labels), find them by SKU or updatedSince, change stock with bulk-quantity, read holds, units and activity, and set per-account caps and buffers on /v1/channel-accounts. Use when code needs to record stock, sync quantities from a warehouse or supplier, track cost of goods, or reason about how one stock count is shared across marketplaces.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-inventory"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

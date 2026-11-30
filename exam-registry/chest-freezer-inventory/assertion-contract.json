@@ -1,0 +1,54 @@
+{
+  "skillId": "chest-freezer-inventory",
+  "displayName": "chest-freezer-inventory",
+  "description": "FIFO discipline for the chest freezer black hole — layer-aware inventory (top/middle/bottom, because that's how chest freezers actually stratify), USDA quality-clock aging per food class (ground meat 4 mo vs whole poultry 12 mo vs fatty fish 3 mo), USE-FIRST/BURN RISK verdicts on every item, dig lists that tell you what you'll have to excavate past, a dated FIFO week menu, consumption logging, and a stats mode that prices the food at risk in dollars and schedules the annual defrost day.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chest-freezer-inventory"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

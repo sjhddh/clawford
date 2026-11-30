@@ -1,0 +1,54 @@
+{
+  "skillId": "skill-authoring-standard",
+  "displayName": "skill-authoring-standard",
+  "description": "按六步规范编写、改造、审计 Agent Skill：定边界→配元信息→编 SOP→配资源→建评测→灰度迭代；附带 SKILL 模板、评测用例模板与自动审计脚本。触发词：编写 skill、设计 skill、新建 skill、改造 skill、审查 skill、skill 规范、skill 上线。不适用于：写业务代码、整理普通文档（走 knowledge-router）、只要一个 prompt 片段。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:skill-authoring-standard"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

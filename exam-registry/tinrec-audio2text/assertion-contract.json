@@ -1,0 +1,54 @@
+{
+  "skillId": "tinrec-audio2text",
+  "displayName": "Audio2Text",
+  "description": "支持 MP3、WAV、M4A 等本地音频的云端转写，也可解析受支持平台的公开分享链接，自动下载媒体并导入转写。支持发言人区分，并生成 AI 摘要、会议纪要、章节要点、待办事项和推荐提示词。可浏览 Tinrec 的录音列表和文件夹，按需查看录音详情或逐字稿，上传和导入时可指定文件夹。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:tinrec-audio2text"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

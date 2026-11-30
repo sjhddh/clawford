@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-ai-listing-tools",
+  "displayName": "Crossly Ai listing tools",
+  "description": "Use Crossly's AI helpers on the seller's own AI provider key. Draft a whole listing from photos (POST /v1/ai/generate-listing with image URLs, POST /v1/ai/magic-listing with base64), rewrite copy (enhance-title, enhance-description, enhance-listing), guess the category from one photo, read a sourcing receipt, generate an AI product photo (POST /v1/listings/ai-image), and manage the store's AI keys and per-feature routing (/v1/ai/keys, /v1/ai/routing). Covers the monthly aiEnhancements plan limit, the 200-a-day AI image cap and the no_key / no_capability / ai_failed errors. Use when code or an agent needs AI-written titles, descriptions, tags, price suggestions or photos for Crossly listings.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-ai-listing-tools"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skillId": "bilibili-video-summary",
+  "displayName": "B站视频总结 · Bilibili video summary with quotes",
+  "description": "B站视频总结 / Bilibili video summary. 用户发来 B 站视频（BV 号、bilibili.com/video 链接、b23.tv 短链或分享文字），想知道「这个视频讲了什么」「值不值得看」「结论是什么」时使用。先给一段话的总结和几条要点，每条要点附它依据的原话（口播的带时间，画面上的注明画面），可以核对，不是凭标题猜。不登录 B 站、不要 Cookie、不下载视频；读不了不扣费。1 分钟视频 2 积分，之后每分钟 1 积分。需要 LinkDigest API Key（注册送 10 积分，不用绑卡）。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:bilibili-video-summary"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

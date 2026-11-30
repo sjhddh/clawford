@@ -1,0 +1,54 @@
+{
+  "skillId": "yzl-aiot",
+  "displayName": "yzl-aiot",
+  "description": "YZL-AIoT 平台入口（aiot.yzlkj.com）：南向设备接入与北向应用接入的总入口。用户说『加载 yzl-aiot』时，必须先加载本技能，再依次加载北向 `yzl-aiot-north` 与南向 `yzl-aiot-south` 两个技能；用户说『加载 yzl-aiot 北向 / 南向』时，只加载对应那个技能。开放平台 open.yzlkj.com 的 API Key 取数 / 开关请用 `yzl-open-api`。本技能只做平台总览、认证与分流，不直接提供接入代码细节。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:yzl-aiot"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

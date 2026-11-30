@@ -1,0 +1,54 @@
+{
+  "skillId": "data-slim-token-davy",
+  "displayName": "省Token数据瘦身（DataSlim）",
+  "description": "数据瘦身与 token 节省技能，把 csv/pdf/text/json/OCR 在进入上下文之前压缩。触发词：省 token、压缩数据、瘦身文件、压一压、省上下文、减 token、精简文件、缩小体积、裁剪数据、估算 token、语义压缩、提炼要点、LLM 瘦身。默认关闭，需用户显式说「启用瘦身」或「开启 data-slim」才生效。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:data-slim-token-davy"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

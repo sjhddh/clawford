@@ -1,0 +1,54 @@
+{
+  "skillId": "musikalis-make-song",
+  "displayName": "Make Song with Musikalis",
+  "description": "Make a finished song with vocals, or an instrumental, on the user's Musikalis account through the Musikalis MCP server, then hand back the MP3 links. Covers choosing between a plain description and full lyrics, writing lyrics with section tags, the style line, waiting for the result, credits and commercial use. Use when the user asks for a song, jingle, birthday or wedding song, theme song, background track or instrumental, wants their lyrics turned into a song, or asks about their Musikalis songs or credits.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:musikalis-make-song"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

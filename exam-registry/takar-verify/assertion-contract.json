@@ -1,0 +1,49 @@
+{
+  "skillId": "takar-verify",
+  "displayName": "takar-verify",
+  "description": "Check a consequential claim with Telegraph before acting on it. Use when an answer will move money, block or approve a counterparty, settle a bet or market, or be stated to a user as fact (sanctions hits, event outcomes, prices, weather that decides an action, a supplier's identity, a shipment's arrival). Takar asks two Telegraph miners run by different operators and compares their answers field by field; it never averages.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:takar-verify"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-ads",
+  "displayName": "crossly-ads",
+  "description": "Run Crossly ads through the API. Sponsored Listings campaigns (pay per click on the Crossly marketplace) with POST /v1/sponsored-ads/campaigns, PATCH /v1/sponsored-ads/campaigns/{id}, POST /v1/sponsored-ads/campaigns/{id}/status (active, paused, ended) and duplicate; budgets and bids in integer cents; reports from GET /v1/sponsored-ads/report; ad funds, top-up links, auto top-up and statements on the cash ad balance and/or CBX; Boost (pay on sale, upliftBps) with PUT /v1/sponsored-ads/boosts and POST /v1/sponsored-ads/boosts/remove; and marketplace ads such as eBay Promoted Listings through GET /v1/listing-ads/platforms and POST /v1/listing-ads/{platform}/campaigns. Use when launching, pausing or ending campaigns, setting bids or budgets, boosting listings, pulling ROAS or spend reports, or funding ads for a Crossly seller.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-ads"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

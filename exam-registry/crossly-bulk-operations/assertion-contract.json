@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-bulk-operations",
+  "displayName": "Crossly Bulk operations",
+  "description": "Run Crossly actions on many listings or inventory items in one call. Bulk create listings (POST /v1/listings/bulk, 50 per call, per-item results by clientReferenceId), bulk update titles, descriptions and prices, bulk delist, relist, crosspost, archive and delete, bulk check-status, bulk tags, inventory bulk-quantity, bulk-labels, bulk-archive, bulk-restore and bulk-delete, product sets with their bulk action, and photo bulk-batches. Covers bulkJobId, verifying outcomes, item limits, plan gates and rate-limit-friendly batching. Use when code must change, publish or take down more than a handful of listings or items.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-bulk-operations"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

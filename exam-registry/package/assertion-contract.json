@@ -1,0 +1,49 @@
+{
+  "skillId": "package",
+  "displayName": "lintlang",
+  "description": "Agent instruction quality audit — lint SKILL.md, CLAUDE.md, AGENTS.md, GEMINI.md files, tool definitions, system prompts, and agent configs with the deterministic LintLang CLI. Runs on request when the user names a file. Catches ambiguous tool descriptions, missing stop conditions, schema/description mismatches, and prompts embedded in Python. Zero-LLM static analysis; no model calls and no network calls during a scan. Not for general code review or prose documentation.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:package"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skillId": "quyuan-geo-product-diagnosis",
+  "displayName": "趣猿 GEO 商品诊断",
+  "description": "当用户要诊断具体商品或型号在 AI 商品卡、回答正文及同类商品中的表现，或查看和重做历史商品报告时使用。支持多个商品独立任务。在线操作需通过 OAuth 授权趣猿 GEO 企业账号。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:quyuan-geo-product-diagnosis"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

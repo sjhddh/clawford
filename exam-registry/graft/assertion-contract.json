@@ -1,0 +1,54 @@
+{
+  "skillId": "graft",
+  "displayName": "graft",
+  "description": "Apply a previously extracted design taste profile to a local project. Given a {domain}.json from a prior /extract run and the user's own project, diffs the project's current design tokens against the target taste, proposes a change plan with per-line reasoning, and — on explicit approval — applies token-level edits only. Never touches content, copy, layout structure, or business logic. Operates on design tokens exclusively: color values, spacing scale, border-radius, shadows, typography (font-family, weight, size, line-height), and transition/easing values. Triggers on '/graft <domain>', '/graft <path-to-json>', 'make my project feel like X', 'apply the taste I extracted to my project', 'replace my color theme with X's', 'port the design from X to my project'. If no prior extract exists for the referenced domain, tells the user to run /extract first.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:graft"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

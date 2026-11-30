@@ -1,0 +1,49 @@
+{
+  "skillId": "crossly-activity-log",
+  "displayName": "Crossly Activity log",
+  "description": "Find out what Crossly did and why. Search the Activity Log (GET /v1/action-log with area/status/platform/action filters, the q query language and cursor paging), open one event with its steps and outbound marketplace calls (/v1/action-log/{id}/calls), export it (csv, ndjson, pdf), translate a question into a search, review email-detected events (confirm, dismiss, reprocess) and the detected-event engine (events, rules, situations, starting point, simulate, confirm/undo). Use when debugging a failed crosspost, delist, sale or sync on Crossly, auditing what a team member or app did, or tuning what Crossly does automatically when it detects a sale, return or delist.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-activity-log"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

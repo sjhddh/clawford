@@ -1,0 +1,54 @@
+{
+  "skillId": "telegram",
+  "displayName": "Telegram: post & schedule channel posts, photos, videos and albums (1Social)",
+  "description": "Post to Telegram and schedule Telegram channel posts, photos, videos and albums from OpenClaw, Hermes, Claude Code or Codex. Publishes to the user's own Telegram account via the 1Social MCP server (OAuth, no API key), checks the Telegram text-length, caption and file-size rules first, schedules up to 30 days ahead and returns a delivery receipt. Use to post or schedule on Telegram, publish a channel post, plan Telegram content, or check, edit or delete Telegram posts.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:telegram"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

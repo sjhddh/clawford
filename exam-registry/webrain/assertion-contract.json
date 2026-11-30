@@ -1,0 +1,49 @@
+{
+  "skillId": "webrain",
+  "displayName": "webrain",
+  "description": "Drive the webrain MCP scraping tools (mcp_webrain-*) like a pro — pick the right browser (real Chrome vs obscura vs lightpanda vs fetch_http), treat profile/session as execution state, handle anti-bot challenges natively (persistent profile + real Chrome + session via webrain_session, vault + TOTP — no Python sidecar), and choose the right extractor (webrain_extract{mode=autoschema|json|regex|table|jsonld|bm25}, webrain_pdf for PDFs, webrain_batch / webrain_crawl for many URLs). Use when scraping, browser automation, structured extraction, authenticated sites, or hitting anti-bot challenges.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:webrain"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

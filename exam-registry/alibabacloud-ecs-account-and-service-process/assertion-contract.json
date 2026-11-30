@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-account-and-service-process",
+  "displayName": "alibabacloud-ecs-account-and-service-process",
+  "description": "Handle ECS account-level and process questions: account transfer, instance cloning, simple-application-server (SWAS) boundaries, business contact routing, ticket progress triage. Use when (customer wording): - can i convert my simple application server to ecs; - is my lightweight server physical; - promo price gone after refund; - simple application server / swas / lightweight server; can i move region; file-transfer function unavailable; overseas site slow from mainland china; what does 2 core 2g mean; bought the server in the wrong account. Do NOT use for symptoms covered by alibabacloud-ecs-high-frequency-issues (it routes first); remote-desktop connection first response stays with the core pack; non-ECS products. Triggers: \"can i convert my simple application server to ecs\", \"is my lightweight server physical\", \"bought the server in the wrong account\", \"promo price gone after refund\", \"what does 2 core 2g mean\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-account-and-service-process"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

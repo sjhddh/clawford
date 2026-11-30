@@ -1,0 +1,54 @@
+{
+  "skillId": "sayplain",
+  "displayName": "sayplain",
+  "description": "中文技术书与文档的「去 AI 味」审校工作流 Skill，附 4 个零依赖 Python 质检脚本。当用户要求去 AI 味、消除翻译腔、改写技术章节、统一术语口径或点名 sayplain 时使用；按格式统一、改写、只删不添减法、事实锚复核四道工序执行，确保数字代码专名不丢。不用于外文翻译或从零写作。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:sayplain"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

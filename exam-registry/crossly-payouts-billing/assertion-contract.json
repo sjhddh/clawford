@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-payouts-billing",
+  "displayName": "Crossly Payouts billing",
+  "description": "Read and act on a Crossly seller's money through the API, safely. Payouts (Stripe Connect status, GET /v1/payout/wallet balances, POST /v1/payout/payouts instant or standard, PUT /v1/payout/schedule, identity verification links, net-payout estimates per platform), billing and plans (GET /v1/billing/plans, /usage, /invoices, POST /v1/billing/upgrade checkout URL; 402 plan_limit_reached and overage_consent_required), and Crossly Funding (offer, apply, draw quotes and draws, repay, auto-repay, spend controls, approvals, pay labels and fees with restricted funding CBX). Covers the payouts:write, billing:write, funding:read/write/approve scopes and which ones third-party apps can never hold. Use when building seller finance dashboards, payout automation, plan-limit handling or Crossly Funding tooling.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-payouts-billing"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

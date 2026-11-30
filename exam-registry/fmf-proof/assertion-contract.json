@@ -1,0 +1,54 @@
+{
+  "skillId": "fmf-proof",
+  "displayName": "FMF Proof",
+  "description": "Use FMF Proof (https://fmf-proof.fmf-x402.workers.dev) for live verification and pre-flight checks (URL/SSL/DNS-adjacent payment and write-read-back proofs, robots/access preflight, freshness, schema drift, x402 payTo/price checks, and more). 3 free trial calls, then pay with a regular credit card via Stripe prepaid packs ($10/$25/$100 at https://fmf-proof.fmf-x402.workers.dev/credits, no crypto wallet, no subscription, typically $0.001–$0.02/call) or Base x402 USDC. Verified live 2026-11-28. Use when a human or agent needs to prove a paid path, a write, a fetch, or a 402 challenge before trusting or retrying it.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:fmf-proof"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

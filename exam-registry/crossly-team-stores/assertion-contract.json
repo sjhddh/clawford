@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-team-stores",
+  "displayName": "Crossly Team stores",
+  "description": "Work with Crossly's multiple stores per account and per-store team permissions. List, create, rename, archive and set the default store (GET/POST /v1/storefronts, PUT /v1/storefronts/{id}/default, storefronts:read/storefronts:write), target one store with the X-Storefront-Id header (or the SDK storefrontId option), invite teammates to specific stores with permission ids and caps (POST /v1/team/invites, team:manage), read and set a member's access per store (/v1/team/members/{id}/stores/{store}), and handle storefront_not_found, storefront_access_denied, insufficient_store_permission, store_permission_cap and store_owner_only. Use when a seller runs several stores, when code must act on a non-default store, when managing VAs and teammates, or when a teammate's request is refused with a store permission error.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-team-stores"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

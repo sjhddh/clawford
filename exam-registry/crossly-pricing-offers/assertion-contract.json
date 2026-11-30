@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-pricing-offers",
+  "displayName": "Crossly Pricing offers",
+  "description": "Price and negotiate on Crossly through the API. Per-marketplace price rules (PUT /v1/price-rules, POST /v1/price-rules/preview), repricing assignments with floors and approval (POST /v1/repricing/assignments, GET /v1/reprice-events), sold comps (GET /v1/pricing/sold-comps) and comp watchlists, the offer floor (GET /v1/listings/{id}/offer-floor), answering offers (POST /v1/offers/{id}/respond in cents, POST /v1/inbox/{id}/offer in dollars), sending offers in a thread, and offer-to-likers / auto-respond workflow nodes. Use when code or an agent needs to set or preview channel prices, run a repricer, read comps, or accept, counter, decline or send offers on Crossly.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-pricing-offers"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

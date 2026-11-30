@@ -1,0 +1,54 @@
+{
+  "skillId": "docs-to-knowledge",
+  "displayName": "docs-to-knowledge",
+  "description": "把多个相关文档（1 个总纲 + N 个细节文件）或单文档大稿整理成几页有结构的知识 HTML，并生成可交互知识图谱（markmap 自包含 HTML）。不追求最大压缩，保留关键说明。触发词：知识图谱、整理成知识、多文档聚合、结构化知识、knowledge graph、项目知识库。不适用于：≤3 页弹性压缩（转 distill-onepager）、只要版本校验（转 fact-freshness-check）、无文本输入。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:docs-to-knowledge"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

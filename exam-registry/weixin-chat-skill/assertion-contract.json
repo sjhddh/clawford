@@ -1,0 +1,49 @@
+{
+  "skillId": "weixin-chat-skill",
+  "displayName": "Weixin Chat",
+  "description": "Read and monitor the user's own local WeChat (微信) chat history on Windows. Use this when the user asks an AI to access their own weixin conversations — e.g. read the FULL chat history of a specified conversation, or WATCH a specified conversation for new incoming messages in real time. All processing is local (no network); it decrypts the user's own local database on their own machine. Commands are a plain Python CLI (`wxskill.py`) that outputs JSON, so any agent can use it.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:weixin-chat-skill"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

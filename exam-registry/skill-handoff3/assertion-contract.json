@@ -1,0 +1,54 @@
+{
+  "skillId": "skill-handoff3",
+  "displayName": "Handoff3",
+  "description": "跨agent会话记忆与交接，边记边交。常驻：$LIB=项目根`.handoff3/root.txt`首行绝对路径，无则项目内`.handoff3`，指错停。每轮先读`$LIB/handoff_patches.md`（有则读、无则跳过，判据句对所有轮生效），再把实质结论追加进`$LIB/memory/mem_<agent>_<会话>.md`（空格换下划线，带agent/时间/类型/逐字quote）。写入只限`$LIB`内、其余不写（正向白名单，不穷举）；\"参考某agent记忆\"仅指读取。优先级：用户当轮指令>项目AGENTS.md>patches判据句>技能正文，用户答\"是\"的patch与AGENTS.md冲突时视为最新指令可覆盖。末条回复二选一落款：碰过mem文件（写入或修复）→落款（反引号绝对路径+token，取不到省括号），完全没碰→未写入提示（默认，拿不准用它）；语言随该条回复，拿不准用英文，模板§2.2。五动作（交接/更新记忆/自检/基于记忆/帮助）触发词与边界见references/commands.md；仅「基于记忆」须`/handoff3`前缀。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:skill-handoff3"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

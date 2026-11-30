@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-orders-sales",
+  "displayName": "Crossly Orders sales",
+  "description": "Read and act on Crossly orders and sales across every marketplace. List and page GET /v1/orders (status, platform, channel, orderNumber, assignee, updatedSince filters) and GET /v1/sales, read line items, buyer address and money fields, order sub-resources (shipments, refunds, cancel eligibility, evidence), submit tracking or bulk mark shipped, and react to order.created / sale.detected webhooks instead of polling. Explains the orders:read, sales:read, fulfillment:write, orders:write and orders:refund scopes. Use for fulfilment, shipping, bookkeeping, revenue reports or dropshipping integrations on Crossly.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-orders-sales"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

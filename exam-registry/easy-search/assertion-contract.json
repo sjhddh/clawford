@@ -1,0 +1,49 @@
+{
+  "skillId": "easy-search",
+  "displayName": "easy-search",
+  "description": "无需 API Key 的网页搜索。单引擎模式自动选引擎并故障切换；多引擎模式跨 18 个引擎入口并行聚合、URL 规范化去重、按查询相关性重排（标题/摘要匹配、域名权威度、site 意图、多源交叉验证），操作符参与排序，GitHub/Stack Overflow 可拿真实结果，仍有链接兜底、时间过滤、区域偏好与健康诊断。用户说「搜一下」「网上查」「查查最新」「多找几个来源」「核实一下」「搜索 X」「web search」「查最近的新闻」时使用；只处理公开网页检索，不用于私有数据、登录后才可见的内容或批量抓取。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:easy-search"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

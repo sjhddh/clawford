@@ -1,0 +1,54 @@
+{
+  "skillId": "baby-growth-tracker",
+  "displayName": "baby-growth-tracker",
+  "description": "维护 1-3 岁宝宝的喂养与成长数据：记录每餐食物与克重、身高体重测量，计算当日营养摄入与全天推荐量达成率，生成营养建议、WHO 生长曲线判型和 7/30 天报告，并导出 JSON 备份。This skill should be used when 用户要记一餐、查今天营养够不够、加成长记录、看生长曲线、生成宝宝营养报告、维护宝宝档案或迁移备份，尤其涉及宝宝成长信息、辅食记录、营养缺口、身高体重等中文请求时。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:baby-growth-tracker"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

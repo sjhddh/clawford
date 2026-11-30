@@ -1,0 +1,49 @@
+{
+  "skillId": "damdit",
+  "displayName": "damdit",
+  "description": "Run and explain Damdit website audits with the `damdit` or `damdit-cli` command line. Use when the user asks to audit or check a website (broken links, accessibility, SEO, security headers), whether a site is ready for launch or for handover to a client, what is wrong with a site, what to fix first, what changed since the last audit, whether a fix worked, or for a report about the state of a website for a client or developer.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:damdit"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

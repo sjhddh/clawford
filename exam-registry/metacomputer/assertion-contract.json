@@ -1,0 +1,54 @@
+{
+  "skillId": "metacomputer",
+  "displayName": "metacomputer",
+  "description": "The agent's own disposable computers (metacomputer): isolated Ubuntu or macOS desktop VMs on this Mac (Ubuntu in a cloud too), driven through its MCP tools (Cua Driver). Use when the user asks you to use a computer of your own or a virtual, disposable, sandbox, Linux or macOS desktop; to do something in a real browser or GUI app ('use Firefox to…', 'in Chrome…', 'in Safari…', 'visually test…', 'click through…'); to record itself doing a task; to open untrusted links or files in isolation ('what does this link do, is it safe?'); to sign in there from the user's vault without seeing the values ('sign in to…', 'log in with my saved password', '2FA code', 'use my API key for…' in the VM); to run Claude Code inside it ('Claude inside the metacomputer'); or to hear from it ('ping me when you're stuck') or send its events to Slack, ntfy, a SIEM or OpenTelemetry. Not for the user's own Mac, screen, apps or accounts ('my screen', 'my Chrome'), nor for work that code, the shell, files or HTTP/APIs do directly.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:metacomputer"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}
