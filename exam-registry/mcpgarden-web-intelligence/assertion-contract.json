@@ -1,0 +1,54 @@
+{
+  "skillId": "mcpgarden-web-intelligence",
+  "displayName": "mcpgarden · web-intelligence",
+  "description": "Web operations for agents — scrape a public page as clean text or extract structured data from it with evidence, render a screenshot (headless Chromium), check a URL's uptime and security headers, DNS/WHOIS lookups, email address validation, and domain search with availability and pricing. Paid per call with x402 (USDC on Solana or Base) or prepaid credit. Use when an agent needs to read, check or look up something on the web.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:mcpgarden-web-intelligence"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

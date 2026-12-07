@@ -1,0 +1,49 @@
+{
+  "skillId": "aiapipk-check",
+  "displayName": "AIAPIPK Check",
+  "description": "Audit third-party LLM API proxies, relays, and gateways across three strict security tiers: (1) Default local zero-upload CLI via `npx -y llm-api-purity-check` to detect hidden/conditional prompt injection, model substitution (38-model 1-355 numerical fingerprinting), silent downgrade, fake Prompt Caching, Anthropic Thinking signature forgery, multimodal image stripping, fake streaming, and token billing inflation; (2) Explicit opt-in AIAPIPK online full suite (Pelican/Zebra 2D SVG visual comparison, exact official tokenizer recount, dual anti-backtest reasoning, public report lookup); (3) Zero-key provider lookup & pricing/reliability benchmark across 412+ relays. Use when users ask to verify an API relay, check for prompt injection/downgrade/model swap/fake caching, inspect an AIAPIPK report link, compare relay prices, or check provider reliability (中转站验真、检测暗中注入/条件注入/降智/模型换壳掉包/假缓存/伪造Thinking签名、查中转站靠不靠谱/历史口碑/比价与调价异动).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:aiapipk-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

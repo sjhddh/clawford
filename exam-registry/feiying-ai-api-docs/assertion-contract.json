@@ -1,0 +1,54 @@
+{
+  "skillId": "feiying-ai-api-docs",
+  "displayName": "飞影AI电商助手",
+  "description": "用户要用飞影AI 做爆款首图、商品套图、电商详情页、短视频、全能作图、评论洞察、批量印花、内容二创或爆款视频复刻时使用。对话内直接 HTTP 创建任务并轮询结果；需 ApiKey。积分不足打开官网充值页。默认不写脚本。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:feiying-ai-api-docs"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

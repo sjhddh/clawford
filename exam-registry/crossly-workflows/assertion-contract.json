@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-workflows",
+  "displayName": "crossly-workflows",
+  "description": "Build, validate, import, activate and run Crossly workflows, the one automation engine (a graph of trigger, action, lookup and flow nodes). Read the node catalog with GET /v1/workflows/catalog, check a graph with POST /v1/workflows/validate, create from blank, a template or a crossly.workflow export document (POST /v1/workflows, /v1/workflows/import, /v1/workflows/templates/{id}/use), save with optimistic versions, activate or pause, test (mode test or dry), run on selected listings or orders, read run history and node data, decide flow.approval requests, and rotate on.webhook trigger URLs. Scopes automation:read / automation:write. Use when automating repricing, offers, sales events, shipping alerts or notifications on Crossly, or migrating off the deprecated /v1/automation/rules and /v1/workflow-chains endpoints.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-workflows"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

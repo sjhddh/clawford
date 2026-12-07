@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-imports-sync",
+  "displayName": "Crossly Imports sync",
+  "description": "Bring existing stock into Crossly and keep it in step. Start a marketplace import job (POST /v1/imports, poll GET /v1/imports/{id}, eBay sites via /v1/imports/sites), import and export inventory as CSV (POST /v1/inventory/csv/import with dryRun, /v1/inventory/csv/export, crossly inventory import/export in the CLI), understand dedup by platformListingId and SKU, stock on import and merging duplicates, and configure continuous source-store sync from Shopify, WooCommerce, BigCommerce, Wix, Squarespace, Lightspeed or Square (/v1/source-sync). Use when onboarding a seller's existing listings, migrating from a spreadsheet or another tool, or making an own web store the source of truth.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-imports-sync"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

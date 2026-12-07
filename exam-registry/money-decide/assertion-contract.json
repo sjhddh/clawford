@@ -1,0 +1,54 @@
+{
+  "skillId": "money-decide",
+  "displayName": "来财·拿不准的时候",
+  "description": "For one specific fork or stall: should I do this (take the contract, raise the price, hire, switch provider, open a second product), what is my actual question, or why does a task I know I should do never move. Untangles uncertainty vs risk vs opportunity cost, checks reversibility first, gives if-X-then-A criteria instead of a verdict, and turns the decision into a dated commitment that comes back for review. Does not decide for the user. Use when the user says 'should I…', 'take it or not', 'I can't decide', 'what is my real problem', 'I keep not doing X', '要不要做', '接不接', '拿不准', '卡住了'.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:money-decide"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

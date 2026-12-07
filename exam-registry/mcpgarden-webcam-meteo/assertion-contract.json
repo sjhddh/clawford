@@ -1,0 +1,54 @@
+{
+  "skillId": "mcpgarden-webcam-meteo",
+  "displayName": "mcpgarden · webcam-meteo",
+  "description": "Read the current weather from a live public webcam frame with a vision model — sky condition (clear, rain, snow, fog, dark) plus the frame itself. Works on ~213,000 public webcams worldwide; pair it with the webcam skill to find a webcam near a city first. Paid per call with x402 (USDC on Solana or Base) or prepaid credit. Use when you need ground-truth visual weather at a real place.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:mcpgarden-webcam-meteo"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

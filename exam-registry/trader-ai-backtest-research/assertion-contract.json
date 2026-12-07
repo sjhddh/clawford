@@ -1,0 +1,49 @@
+{
+  "skillId": "trader-ai-backtest-research",
+  "displayName": "Trader.AI Backtest Research",
+  "description": "Backtest a Trader.AI strategy and research it with evidence. Use whenever the user wants to backtest or test a strategy, asks how it would have performed, whether a result is good, reliable or overfit, why it loses money or trades too little, how to improve it, to compare two versions or runs, to tune its parameters, or to get it onto MetaTrader 5 - including indirect questions such as \"is this strategy any good?\" or \"can I trust these numbers?\". Requires the Trader.AI connector.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:trader-ai-backtest-research"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

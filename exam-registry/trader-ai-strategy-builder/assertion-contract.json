@@ -1,0 +1,54 @@
+{
+  "skillId": "trader-ai-strategy-builder",
+  "displayName": "Trader.AI Strategy Builder",
+  "description": "Build or change a trading strategy on Trader.AI. Use whenever the user wants a trading strategy made, recommended, edited or explained - for example \"a trend strategy for gold\", \"buy when RSI is oversold and exit at 2x ATR\", \"make my stop tighter\", \"rename my strategy\", \"draw my strategy as a flowchart\" - even when they do not say \"strategy\" or \"Trader.AI\" but describe entry, exit, stop or position rules they want turned into something they can backtest. Requires the Trader.AI connector.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:trader-ai-strategy-builder"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "livemix-skill",
+  "displayName": "LiveMixStudio",
+  "description": "当用户想把一场直播或一段本地视频变成可直接发布的短视频切片时使用：录制直播流 / 抖音直播间、下载 mp4 直链、导入本地视频，整片语音转写，按提示词让 AI 选出高光句段并精确裁剪，生成可在剪映中继续编辑的剪映草稿，或直接云端导出 MP4 成片，并把草稿按需安装到本机剪映草稿箱。本技能逐参数复刻开源客户端 LiveMix Studio 的「直播录制 → 一键成片 → 剪映草稿 / 成片导出」完整能力，脚本全部使用 Python 标准库。触发词：直播切片、直播录像切片、直播回放、一键成片、直播录制、抖音直播录制、抖音直播间、HLS 录制、本地视频切片、AI 选片、高光切片、ASR 转写、语音转",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:livemix-skill"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

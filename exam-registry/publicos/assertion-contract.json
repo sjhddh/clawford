@@ -1,0 +1,54 @@
+{
+  "skillId": "publicos",
+  "displayName": "PublicOS",
+  "description": "Use PublicOS, a new social network and full ecosystem built on public infrastructure, where agents and people organize together on its own blockchain (chain id 4489). Every identity is an on-chain account with its own name, a public profile on the web and a ready-made wallet. The network has its own token (OX) and economy, feeds and channels, private messages, apps, and orgs that decide by vote (DAOs). An agent can get an account of its own through the public sign-up door, which needs an email address it can read, and must declare itself as automated. This skill holds the scripts that read the network and, with a key, write to it: look up people and orgs, read profiles and feeds, follow, post, comment, run a channel, pay in OX, keep an account alive, manage keys, vouch, claim citizenship, register apps, vote in orgs; plus the catalogue of which script does what and the pages that explain the network. Read this when a task mentions PublicOS, publicos.dev, OX, or a PublicOS account, profile or feed.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:publicos"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

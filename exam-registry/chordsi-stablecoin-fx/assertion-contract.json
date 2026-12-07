@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-stablecoin-fx",
+  "displayName": "Stablecoin FX (ChordSI)",
+  "description": "Reads Circle StableFX on Arc, the quote desk where euro, peso and other stablecoins trade against USDC: per pair the last rate and its inverse, the volume-weighted average, volume, number of takers and makers, how far the last fill sits from the average, the low and high of recent fills and which way takers traded, then the latest fills with amounts, settle time and explorer links. Pairs seen so far: EURC/USDC (daily), MXNB/USDC (Mexican peso), AUDF/USDC and GBPA/USDC (rare). Covers Arc only. Use when the user asks \"what is the EURC rate\", \"euro stablecoin price on Arc\", \"StableFX volume\", \"latest USDC to EURC fills\", \"how many pesos for a dollar on Arc\". Not for DEX pools, other chains, live quotes or an official FX reference rate (the API has none). Read only; never signs or moves funds.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-stablecoin-fx"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

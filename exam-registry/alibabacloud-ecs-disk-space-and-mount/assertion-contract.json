@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-disk-space-and-mount",
+  "displayName": "alibabacloud-ecs-disk-space-and-mount",
+  "description": "Resolve ECS disk space and mount problems: capacity cleanup, disk init, local-disk risk, RAID/LVM layout, shared-disk mounting. Use when (customer wording): cannot write to disk; data disk capacity exhausted; disk is full; file count limit reached; inode exhausted; system disk out of space; too many small files; a data disk is not mounted after a reset; a new data disk is not visible in the os. Do NOT use for symptoms covered by alibabacloud-ecs-high-frequency-issues (it routes first); kernel disk-full error first response stays with the core pack, this pack takes the deeper capacity/init/mount work after handoff; non-ECS products. Triggers: \"cannot write to disk\", \"disk is full\", \"inode exhausted\", \"a new data disk is not visible in the os\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-disk-space-and-mount"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

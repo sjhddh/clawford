@@ -1,0 +1,54 @@
+{
+  "skillId": "huawei-cloud-ecs-mount",
+  "displayName": "huawei-cloud-ecs-mount",
+  "description": "1. Manage the resources mounted on a single Huawei Cloud ECS instance with one attach/detach mental model: data disks (EVS volumes and snapshots), NICs, EIPs and security groups — list, show, attach, detach, resize online, snapshot, add/delete/change NICs, bind/unbind EIPs, and switch security groups. 2. One-shot network topology aggregation: VPC -> subnet -> NIC -> security group -> EIP -> disk for a single server, printed as a tree or returned as --json. 3. Safety by construction: every mutating action requires --confirm, a security group switch additionally requires --confirm-sg-change, pre-checks verify the instance/volume state and the NIC quota before the call, and each action prints a rollback instruction. 4. Every operation is a KooCLI (hcloud) call executed through the official Huawei Cloud OpenAPI; deprecated OpenStack-native Nova* endpoints are rejected by a guard before a command line is ever built. 5. Orthogonal to the ECS instance lifecycle (create / start / stop / reboot / rebuild / delete): this skill only manages what is attached to a running or stopped instance. 6. Triggers include: \"扩容数据盘\", \"挂载云硬盘\", \"卸载数据盘\", \"给ECS加网卡\", \"删除网卡\", \"绑定EIP\", \"解绑EIP\", \"切换安全组\", \"查看网络拓扑\", \"磁盘满了\", \"实例不通网\", \"attach volume to ECS\", \"detach NIC\", \"ECS mount inventory\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:huawei-cloud-ecs-mount"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

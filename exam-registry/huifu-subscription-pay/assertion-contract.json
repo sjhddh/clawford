@@ -1,0 +1,49 @@
+{
+  "skillId": "huifu-subscription-pay",
+  "displayName": "汇付订阅支付",
+  "description": "用 Java、PHP 或 Python 接入汇付订阅支付，从开通订阅、引导用户授权绑卡，到查询各期账单、上报扣款提醒短信发送日志和处理自动代扣结果。支持按原开通流水查绑卡状态，按多期账单编号获取各期明细，再用单期账单编号调用 query2，读取验签后的账单状态和待核销金额 wait_charge_amt。可关闭订阅、终止单期账单、发起退款并查询退款进度。提供请求签名、敏感字段加密和验签指引，说明如何识别绑卡、出账、代扣、退款及 ICS 自动退款通知，处理重复或乱序推送，并通过查单补齐漏收的结果。附商户高频问答，便于排查首期扣款短信、周期扣款回调、工行绑卡和退款失败等联调问题。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:huifu-subscription-pay"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

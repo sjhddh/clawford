@@ -1,0 +1,54 @@
+{
+  "skillId": "agentready-navigator",
+  "displayName": "AgentReady Navigator",
+  "description": "Use when a task needs an external service, API, MCP server or live data source, either for code you are writing or to get something done for the user now. Developer side: choosing or integrating an LLM provider or gateway, auth/OAuth, payments, email, database or vector store, storage, hosted browser, scraping or search API, observability, hosting, or an MCP server. Everyday side: live facts you cannot know offline, such as weather, currency rates, parcel tracking, flights, hotels, visas, local places, news, jobs, legal or health sources, in any language. Returns a checked route from the AgentReady Tools catalog in 1 to 3 calls, with keyless answers for weather, currency and parcels. Not for writing, explaining, translating or summarizing text you already have, local libraries, or edits in the current repo. Triggers: which API should I use for X, is there an MCP server for X, free tier for X, where is my parcel, weather in a city, a cheap hotel.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:agentready-navigator"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

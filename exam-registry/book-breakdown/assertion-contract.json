@@ -1,0 +1,49 @@
+{
+  "skillId": "book-breakdown",
+  "displayName": "book-breakdown",
+  "description": "把一整本电子书(EPUB/PDF)拆解成可离线阅读的单文件 HTML 拆书报告——包含全书总结、卡片列表式思维导图、以及可展开细看的逐章摘要,并在磁盘上留下结构化的中间产物(章节原文、元数据、各级总结)。当用户上传或指向一个电子书文件,并提到\"拆书\"\"读书笔记\"\"总结这本书\"\"把这本书讲明白\"\"不想读原书但想掌握内容\"\"book summary\"之类的诉求时,使用本技能。即使用户没有说\"拆书\"两个字,只要任务是对一整本书做端到端的结构化总结并产出成品文件,也应该使用本技能。不适用于单篇文章、论文、章节片段,或只需要口头回答几句的轻量提问。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:book-breakdown"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

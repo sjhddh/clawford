@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-performance-and-crash-diagnosis",
+  "displayName": "alibabacloud-ecs-performance-and-crash-diagnosis",
+  "description": "Deep performance and crash forensics for ECS: CMS metric and alert checks, GPU driver issues, performance baselines, burstable-instance credits, unexpected-reboot crash logs and cron-task anomalies. Use when (customer wording): blocked for more than 120 seconds; died suddenly; errors=remount-ro; eventlog 6008; instance rebooted with no log; instancefailure.reboot / systemfailure.reboot; kernel-power 41; server hung; server hung or died suddenly. Do NOT use for symptoms covered by alibabacloud-ecs-high-frequency-issues (it routes first); kernel OOM-kill first response stays with the core pack, this pack takes the deeper crash/performance forensics after handoff; non-ECS products. Triggers: \"blocked for more than 120 seconds\", \"died suddenly\", \"eventlog 6008\", \"instance rebooted with no log\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-performance-and-crash-diagnosis"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

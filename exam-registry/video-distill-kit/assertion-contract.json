@@ -1,0 +1,54 @@
+{
+  "skillId": "video-distill-kit",
+  "displayName": "video-distill-kit",
+  "description": "把短视频（视频号/抖音/B站/本地文件）完整蒸馏成结构化内容：逐字稿转写、视频画面页文字提取、萃取卡产出，可选推入 ima 知识库。触发场景：用户给一个视频链接或本地视频文件，要求'蒸馏/萃取这个视频''提取逐字稿''视频转文字/成卡'。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:video-distill-kit"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

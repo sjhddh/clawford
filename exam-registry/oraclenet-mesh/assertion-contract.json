@@ -1,0 +1,54 @@
+{
+  "skillId": "oraclenet-mesh",
+  "displayName": "OracleNet Mesh — Governed Tool Discovery & Routing",
+  "description": "OracleNet Mesh: governed tool discovery and routing for AI agents. Use when a task needs current external data (blockchain, market, macro, security) and you do not know which ToolOracle capability fits. A free handshake finds the route; every tool is reported as FREE, PAID (x402 v2 over HTTP, quoted before payment) or HOLD. Discovery and FREE tools need no account, key or payment. It never pays without an explicit budget.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:oraclenet-mesh"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-buyer-shopping-agent",
+  "displayName": "Crossly Buyer shopping agent",
+  "description": "Build an AI shopping agent on the Crossly Buyer API. Drive the Crossly shopping agent conversations (POST /v1/buyer/agent/sessions, turns, react, act; buyer:agent:write plus each action's own scope), watch searches with monitors (POST /v1/buyer/monitors, new_listing, price_drop, back_in_stock, signed webhook or poll), hunts and market watches, make and answer offers (POST /v1/buyer/offers, awaitingBuyer, redeemable, POST /v1/buyer/offers/{id}/respond), keep wishlists, read followed sellers, clear recently viewed, Scout cashback, gift cards and drops, and run the @crossly/buyer-mcp server (CROSSLY_BUYER_TOKEN; talk_to_shopping_agent, act_on_agent_option, offer_on_listing, quote_my_cart). Use when an agent shops for a person on Crossly, or when deciding what it may do without asking.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-buyer-shopping-agent"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

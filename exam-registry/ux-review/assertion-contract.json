@@ -1,0 +1,54 @@
+{
+  "skillId": "ux-review",
+  "displayName": "ux-review",
+  "description": "对产品截图或 Figma 链接做启发式 UX 走查评审（Heuristic Walkthrough Review），输出按可用性、信息架构、视觉一致性、可访问性 4 个维度组织的结构化问题清单，每个问题带严重度与修改建议，最后附按优先级排序的修改清单。适用于 App / 小程序 / Web 单屏界面评审、改版前的问题摸底、作品集案例的体验审计。当用户提供界面截图或 Figma 链接并要求评审、走查、找问题、给优化建议时使用；不适用于可用性测试招募与执行、定量数据分析、完整视觉重设计。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:ux-review"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

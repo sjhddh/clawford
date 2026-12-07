@@ -1,0 +1,54 @@
+{
+  "skillId": "vidau-ai-video-generator",
+  "displayName": "Vidau Video Generator",
+  "description": "Use Vidau Router API to generate short videos, check a video task, or query account credits. Runs in Claude Code, Codex, Cursor, OpenClaw, and other agents that can run Python. Set VIDAU_API_KEY. Get an API Key at https://www.vidau.ai/router/keys. 用户要生成视频、查询视频任务、查询积分，或提到 Vidau、Vidau Router 时使用。不限于 O",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:vidau-ai-video-generator"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

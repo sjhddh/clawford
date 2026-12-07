@@ -1,0 +1,54 @@
+{
+  "skillId": "universal-video-director",
+  "displayName": "通用视频生成导演",
+  "description": "端到端的视频、AI 短剧、漫剧生产流水线：原著分析、剧本、资产锁定、站位、分镜、视频提示词、确认后生产、剪辑合成、评审、循环修复，每个阶段产出一份带 JSON Schema 的标准产物，由校验器检查并标出问题出在哪个阶段。只要用户想做短视频、AI 短剧、漫剧、动态漫、宣传片、解说视频、分镜脚本，想把小说、剧本、创意或素材变成视频，或者想诊断、修复一个已有的视频项目（人物穿帮、跳轴、字幕错、时长不对），都应使用本技能，即使用户没有明说要走完整流程。只剪一段现成素材、只转码、只写一段文案时不需要它。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:universal-video-director"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

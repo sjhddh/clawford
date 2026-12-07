@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-snapshot-and-backup",
+  "displayName": "alibabacloud-ecs-snapshot-and-backup",
+  "description": "Diagnose ECS snapshot and backup state: snapshot policies, IO impact, consistency groups, rollback flow, backup strategy design and HBR integration. Use when (customer wording): automatic snapshot policy keeps consistency; consistency group entry missing; create a group automatically; implicitdeny on describesnapshots; multi-disk snapshot same time point; nopermission; nopermission or implicitdeny on describesnapshots; snapshot consistency group; snapshot stuck creating, uploading to oss; stop the instance to roll back. Do NOT use for symptoms covered by alibabacloud-ecs-ticket-support (it routes first); non-ECS products. Triggers: \"snapshot stuck creating, uploading to oss\", \"consistency group entry missing\", \"multi-disk snapshot same time point\", \"nopermission on describesnapshots\", \"stop the instance to roll back\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-snapshot-and-backup"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

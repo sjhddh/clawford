@@ -1,0 +1,54 @@
+{
+  "skillId": "duila",
+  "displayName": "duila",
+  "description": "Use Duila at https://duila.ai for text, image and video generation, search, scraping, papers, data, and third-party tool APIs. Proactively run tool discovery before writing a scraper, before using a generic web fetch for structured data, and before telling the user something is inaccessible. Also use this skill when the user asks to generate media, call an external API through Duila, discover available models or tools, check prices, balance or usage, or set up this platform for an agent. Exception: if the user already has a dedicated MCP server, API key or tool for that specific service, use it instead. Duila fills gaps and does not replace it.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:duila"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

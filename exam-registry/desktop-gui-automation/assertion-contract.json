@@ -1,0 +1,54 @@
+{
+  "skillId": "desktop-gui-automation",
+  "displayName": "Windows 桌面自动化",
+  "description": "用 Python 在 Windows 交互桌面上模拟鼠标键盘，自动化操作任意桌面 GUI 软件（客户端、微信、办公软件等）完成签到、领奖、批量点击、填表等重复任务。This skill should be used when the user asks to automate clicks or repetitive actions in a desktop application, set up a daily GUI task, claim points/check-in automatically, or control a Windows program that has no API. Covers environment setup, template-based element location, idempotency, screenshot evidence, and running scripts in the logged-in session via Windows Task Scheduler to avoid session isolation.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:desktop-gui-automation"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

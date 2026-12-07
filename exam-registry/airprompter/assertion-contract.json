@@ -1,0 +1,54 @@
+{
+  "skillId": "airprompter",
+  "displayName": "AirPrompter",
+  "description": "Use when the user wants to save a prompt, template or workflow to reuse, find or run one they saved, or share one with their team (\"share this prompt with my team\"); to create a workflow, build a reusable process, or turn this into a skill; or to edit, import or export AirPrompter workflows, skills, and prompts, or diagnose its connection. Not for repository maintenance, a file, script or skill the user wants kept local, another product the user names, or one-off writing with no reuse.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:airprompter"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

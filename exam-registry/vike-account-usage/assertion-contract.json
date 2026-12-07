@@ -1,0 +1,49 @@
+{
+  "skillId": "vike-account-usage",
+  "displayName": "vike-account-usage",
+  "description": "Say how many vike API requests you have used and how many are left - your plan, this month's requests used and remaining with the date new ones arrive, today's count on the Free plan with its midnight-UTC reset, the per-minute limit and the requests used in the last hour per key - for the API key or sign-in in use; the anonymous token's left-for-today count too. Use when the user asks \"how many requests do I have left\" / \"what is my vike usage\" / \"when does my limit reset\" / \"which plan am I on\" / \"why am I being rate limited\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:vike-account-usage"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

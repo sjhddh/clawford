@@ -1,0 +1,54 @@
+{
+  "skillId": "fix-dedupe",
+  "displayName": "fix-dedupe",
+  "description": "写修复前先查重：确认「这个问题是不是已经有人修了、用什么方式修的、修在哪」。 两个子命令扫全部引用的关键字提交（fix/hotfix/patch）与「在途未合分支上超前于 基线的候选修复」，配合 MR/PR 搜索与任务重试链核对，避免给同一个问题引入第二种 修法。Pre-fix duplicate check: search all refs for keyword commits and list candidate fixes sitting ahead of the base on unmerged branches, so you never ship a second, competing mechanism for an already-fixed problem. 触发词：修复查重, 有没有人修过, 重复修复, fix dedupe, 查在途修复, before I write a fix, 避免第二种修法, 已修检查, 合并前查重。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:fix-dedupe"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

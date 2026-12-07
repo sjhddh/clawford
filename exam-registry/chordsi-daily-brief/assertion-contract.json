@@ -1,0 +1,49 @@
+{
+  "skillId": "chordsi-daily-brief",
+  "displayName": "Daily Brief (ChordSI)",
+  "description": "Gives the day's market stories for US stocks and crypto in a few lines each: what happened, the stocks or coins it touches with their price change, and the headlines behind it with source and link. Stories are written once a day from the last three days of headlines, and every story must rest on at least two of them. Can also search recent headlines by ticker, words or kind (stock, crypto, macro, central bank, filings). Use when the user asks what is happening in the market today, for a morning brief, why a sector or coin is in the news, or for the latest headlines on a ticker. Not for prices alone, a forecast, or the full text of articles. Read only; never signs or moves funds.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-daily-brief"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

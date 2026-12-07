@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-chain-status",
+  "displayName": "Chain Status (ChordSI)",
+  "description": "Says whether Chord's data is fresh on each chain right now: quotes (the routing engine plus a test quote sent every minute), the trade tape (age of the newest indexed trade) and, for one chain, the hourly rollups behind boards and charts, each fresh, lagging or down with the lag in seconds, blocks or slots. Adds uptime over 24 hours to 90 days, bad minutes, open and recent incidents, and which features each chain serves. Covers Monad, Robinhood Chain, Arc, Avalanche, Base, BNB Chain, Arbitrum, Ethereum and Solana. Use before trusting another answer (\"is Solana data up to date\", \"why is the Base board empty\", \"is Chord down\"), or when the user asks about uptime or incidents. Not for a chain's trading activity (use chain-overview) or blockchain health itself. Free; read only.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-chain-status"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

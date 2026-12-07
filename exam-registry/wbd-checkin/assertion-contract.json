@@ -1,0 +1,54 @@
+{
+  "skillId": "wbd-checkin",
+  "displayName": "WorkBuddy 手机端签到积分",
+  "description": "在手机端 WorkBuddy 完成每日签到与积分领取，不需要电脑。安装本技能后对助手说「帮我领取积分」，它会初始化签到、要求绑定本人手机号，收一次验证码取得凭据；设置定时任务之后每天自动领取，签到天数与累计积分自动记账，凭据还会自动续期，不必每月重录。只服务用户本人的一个账号，凭据只保存在本技能目录，安卓与 iPhone 均可。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wbd-checkin"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

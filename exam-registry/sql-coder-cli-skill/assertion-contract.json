@@ -1,0 +1,54 @@
+{
+  "skillId": "sql-coder-cli-skill",
+  "displayName": "Sql Coder Cli",
+  "description": "This skill drives the local SQL Coder CLI (coder or python -m sql_coder) to turn natural-language questions over a configured MySQL database into read-only, auditable, validated SQL, and to handle plan review and clarification across turns. Use it when the user asks an analytical question, asks to write, revise or check SQL, wants query or intermediate results, needs SQL exported, or asks about version history or business definitions. If the CLI is not installed, install it from https://github.com/AskSqlAI/asksql_coding_assistant as described in section 0. Do not use it when the CLI cannot be installed and no configured environment exists, when the task requires database writes, or for conceptual SQL questions that need no real database.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:sql-coder-cli-skill"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

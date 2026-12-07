@@ -1,0 +1,54 @@
+{
+  "skillId": "fmf-tools",
+  "displayName": "fmf-tools",
+  "description": "Use the unified FMF Tools MCP (https://tools.fmf-x402.workers.dev/mcp) to search a daily-retested catalog of MCP servers and pay-per-call APIs, and to call FMF's own verified paid tools (74 tools in tools/list, checked 2026-11-28) (310+ endpoints across the FMF Tools suite). Pay per call ($0.0005–$0.01 typical, no subscription, no minimum) with a regular credit card via Stripe prepaid packs on FMF Proof (https://fmf-proof.fmf-x402.workers.dev/credits, $10/$25/$100, no crypto wallet), Base x402 USDC, or Tempo mainnet MPP. Your first call is free (one per network). Use when a human asks which MCP or paid API to use, or wants FMF Tools' own verification, lookup, or write-read-back tools.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:fmf-tools"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

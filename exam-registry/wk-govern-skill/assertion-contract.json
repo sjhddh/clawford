@@ -1,0 +1,54 @@
+{
+  "skillId": "wk-govern-skill",
+  "displayName": "wk-govern-skill",
+  "description": "整理 Windows 上散落在不同 Agent 里的技能。查清同名技能装在哪、哪些是重复副本、哪些版本或内容不一致，并导出技能索引供 Router 参考。盘点不改技能文件；只有你明确要求更新或同步简介时，才会在指定范围内先备份再写入。\n\n使用说明：https://github.com/WuWorks/wk-govern-skill\n搭配使用 Router：https://github.com/WuWorks/wk-router-skill",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wk-govern-skill"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

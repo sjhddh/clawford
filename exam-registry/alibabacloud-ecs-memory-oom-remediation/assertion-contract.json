@@ -1,0 +1,49 @@
+{
+  "skillId": "alibabacloud-ecs-memory-oom-remediation",
+  "displayName": "alibabacloud-ecs-memory-oom-remediation",
+  "description": "Diagnose and relieve ECS Linux memory pressure: OOM kills, hangs/freezes on a small spec (2 vCPU 2 GiB) deploying software or AI agents, swap-induced IOPS, SSH login failure, which process used memory. Use when (customer wording): out of memory; the OOM killer killed my process; my instance hangs; 2C2G runs out of memory deploying Docker; disk IOPS is maxed out; I cannot SSH into my ECS instance; can I add swap to a small ECS instance. Load even for plan-only requests; give the plan without executing. Cloud reads are Describe-class only; Swap changes only after the customer confirms that exact change this turn, else guided. No reboot or spec change. Do NOT use for: Windows or non-ECS resources, CPU saturation without memory evidence, deep heap-leak analysis. Triggers: \"out of memory\", \"the OOM killer killed my process\", \"disk IOPS is maxed out\", \"I cannot SSH into my ECS instance\", \"can I add swap to a small ECS instance\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-memory-oom-remediation"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

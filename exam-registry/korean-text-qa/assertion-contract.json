@@ -1,0 +1,54 @@
+{
+  "skillId": "korean-text-qa",
+  "displayName": "Korean Text QA",
+  "description": "Use when writing, translating or reviewing Korean text for users — app and web UI strings, error messages, emails, landing pages, docs or release notes. A self-check list for the mistakes AI-produced Korean most often has (mixed politeness levels, spacing, particles, loanword spelling, number and date formats, tone of buttons and notices), plus how to tell when a native speaker should check the text before it is published.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:korean-text-qa"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

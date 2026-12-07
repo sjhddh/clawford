@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-mcp-server",
+  "displayName": "Crossly MCP server",
+  "description": "Connect an AI agent to a Crossly seller account through the official MCP server @crossly/mcp (npx -y @crossly/mcp, env CROSSLY_PAT), choose least-privilege PAT scopes, and drive the store with its tools (get_me, list_listings, crosspost_listing, update_listing, delist, list_orders, submit_tracking, list_sales, register_webhook, validate_automation_recipe, import_automation_recipes…). Use when setting up Crossly in Claude Code, Claude Desktop, Cursor or another MCP client, or when acting on a Crossly store through MCP tools.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-mcp-server"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

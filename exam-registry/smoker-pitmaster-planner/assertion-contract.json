@@ -1,0 +1,54 @@
+{
+  "skillId": "smoker-pitmaster-planner",
+  "displayName": "smoker-pitmaster-planner",
+  "description": "Low-and-slow BBQ planner that back-plans the whole cook from serve time. Newton-law heating model per meat class (rate scales with mass^-1/3), evaporative stall prediction with wrap-cut math, fuel budget (briquette/lump burn rates), USDA-safe pull temps with carryover, probe-mode ETA fitting from your live thermometer readings. Solves \"when do I put the brisket on for Saturday 6PM dinner\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:smoker-pitmaster-planner"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

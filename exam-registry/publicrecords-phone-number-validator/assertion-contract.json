@@ -1,0 +1,49 @@
+{
+  "skillId": "publicrecords-phone-number-validator",
+  "displayName": "Phone Number Validator: E.164, Country & Line Type",
+  "description": "Validate phone numbers: E.164, country and line type. Not a live carrier lookup. Use when the user asks to validate and format phone numbers (E.164, country, line type; not a live carrier lookup). Runs publicrecords/phone-number-validator on Apify (pay per event, user's own Apify account).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:publicrecords-phone-number-validator"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

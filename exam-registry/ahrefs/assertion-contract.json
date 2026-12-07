@@ -1,0 +1,54 @@
+{
+  "skillId": "ahrefs",
+  "displayName": "ahrefs",
+  "description": "Ahrefs API integration with managed authentication. Ahrefs is an SEO platform: read free Domain Ratings, top domains, and AhrefsBot crawler IPs, a site's Domain Rating, backlinks stats, organic and paid metrics and their history, backlinks, referring domains, anchors, organic keywords, top pages, and competitors in Site Explorer, keyword overviews, volume history and volume by country, matching and related terms, and search suggestions in Keywords Explorer, search results in SERP Overview, Rank Tracker projects, rankings, tracked keywords, competitors and their stats, pages, and domains, keyword lists and their keywords, Site Audit health scores, issues, and crawled pages, Brand Radar mentions, share of voice, their history, AI responses, and reports, batch analysis, and the key's API unit usage; and, each with explicit approval because most reports spend paid API units or change shared projects, run large or repeated reports, create, update, move between folders, and delete Rank Tracker projects and keyword lists, add and remove tracked keywords, their tags, and competitors, create, update, and delete Brand Radar reports, and draft, schedule, publish, change, and delete Social Media posts on connected channels. Use this skill when users want a site's Domain Rating, backlinks, or organic keywords from Ahrefs, keyword volumes or ideas, the search results for a keyword, their Rank Tracker positions, or how many API units they have left. For other third party apps, use the api-gateway skill (https://clawhub.ai/byungkyu/api-gateway). Calls run through the `maton` CLI with OAuth login, or over raw HTTP with a Maton API key where the CLI cannot be installed. Every call is authenticated as the user's connection and reaches only what that connection's authorization allows, which the provider enforces on every request; the endpoints documented here are the ones this skill uses, and any other endpoint of this app needs the user to ask for it by name. Default to read and list calls, and confirm every write or new connection with the user. This file also documents the three constructs that turn an Ahrefs connection into automation, in the order they are used: the connection (the first step), a hosted function that runs an Ahrefs action through the Maton SDK, and a trigger that calls that function on a schedule or on an event. Running that automation includes administering it, and the skill covers that too: listing, reauthorizing and deleting connections, and changing or clearing a connection's access policy, which sets the endpoints it may call; creating, deploying, searching, updating and deleting functions and their environment variables; creating, updating and deleting triggers and their destinations, including pointing a destination at a URL the user supplies and rotating its signing secret; listing, inspecting and replaying a trigger's past events, where a replay delivers that event again and re-runs whatever it starts; reading the account's request records, logs and metrics to debug a call, which is read-only; changing account settings, such as turning request and response body capture on or off; and watching events locally, including running a handler script the user supplies on each event with `--exec`. Every one of these that changes something is a write the user approves individually, and deletions and secret rotations are confirmed by exact ID. Ahrefs itself emits no Maton events: a schedule (`time`) or another connected app's event starts an Ahrefs function, and the files under `references/<source>/triggers.md` describe the sources Maton offers (time, Calendly, GitHub, Gmail, HubSpot, Linear, Notion, Slack, Stripe).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:ahrefs"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

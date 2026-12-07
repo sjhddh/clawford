@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-approval-check",
+  "displayName": "Approval Check (ChordSI)",
+  "description": "Lists which contracts can spend a wallet's tokens right now (token allowances and NFT approve-for-all), read on-chain and from GoPlus's index, grouped by risk: revoke now (a plain wallet or a flagged spender), review (unlimited, unknown or young contracts) and contracts Chord knows, with the dollars each can take today. After the person's explicit yes, prints the unsigned revoke calls for their own wallet to sign. BNB Chain by default; also Ethereum, Base, Arbitrum, Avalanche, Monad, Robinhood Chain, Arc, or all at once. Use when the user asks \"what have I approved\", \"revoke my approvals\", \"is my wallet at risk\", \"was I drained\", or after they signed something odd. Not for a token's safety (token-check), a transaction or signature before signing (sign-check), or an address or link (scam-check). Never signs or sends.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-approval-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

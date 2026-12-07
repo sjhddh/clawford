@@ -1,0 +1,54 @@
+{
+  "skillId": "chatgpt-web-delegation",
+  "displayName": "chatgpt-web-delegation",
+  "description": "Delegate non-sensitive generative or research work to the user's logged-in ChatGPT website to save local agent tokens. Use it proactively, without being named, for: comparing public GitHub repos, libraries, products or tools; researching or summarizing public pages, docs or papers; market or competitor research; long-form drafting from public facts; reading the user's own GitHub repos, including private ones, when their ChatGPT has the GitHub plugin; and image generation. Works in Chat mode with @ plugins (Search, Deep research, Create image, GitHub) and one self-contained prompt that returns a finished result without questions, optionally saved to a repo as a pull request. Keep work local when it needs uncommitted changes, running code, or credentials. Images use Medium without Jev; other tasks are routed by TypeSafe Jev before any browser opens. Never use the ChatGPT API, extract credentials, or fall back silently.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chatgpt-web-delegation"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

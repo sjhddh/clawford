@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-support",
+  "displayName": "alibabacloud-support",
+  "description": "Manage Alibaba Cloud (Aliyun) after-sales support tickets, and only those: resolve the real product and category, build a redacted draft, then create, view, reply to, close, list and rate them. A matching self-service check may be offered on an A/B card; on A it runs. Use when a customer asks to open, follow up on, reply to, close or rate an Alibaba Cloud ticket, or asks for the ticket list. Triggers: \"submit a ticket\", \"list my tickets\", \"view ticket status\", \"reply to the engineer\", \"close the ticket\", \"rate the ticket\", \"transfer to human support\". Out of scope however it is phrased: any product that is not an Alibaba Cloud service - a smart speaker, robot vacuum, router or watch, Taobao, Tmall or Aliyun Drive, and any third-party app - plus product knowledge, troubleshooting, pricing and quota questions with no ticket intent - a fault, breach or data loss stated without asking for a ticket is not ticket intent. Never file before the customer confirms the preview.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-support"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

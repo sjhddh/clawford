@@ -1,0 +1,54 @@
+{
+  "skillId": "pcs-hub-swap-planner",
+  "displayName": "Hub Swap Planner",
+  "description": "Plan swaps through PCS Hub and generate a channel-specific handoff link. Use when user says \"swap via PCS Hub\", \"hub swap\", \"/hub-swap-planner\", \"swap via Binance Wallet\", \"swap via Trust Wallet\", \"find best PCS Hub route\", or describes wanting to swap tokens through a specific partner channel or distribution interface.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:pcs-hub-swap-planner"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

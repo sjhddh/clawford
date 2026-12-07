@@ -1,0 +1,54 @@
+{
+  "skillId": "character-turnaround",
+  "displayName": "Character Turnaround (112 Ready 19-Image Packs + MCP)",
+  "description": "Cast consistent anime/stylized characters and pull structured 19-image reference assets (front/side/back turnaround views, full body, outfits, transparent props, character-free scenes, 4 expressions, 4 poses, video first frames) via the Character Turnaround MCP (https://turnaroundsheet.com/api/mcp). Use whenever building AI videos (Kling 3/4, Seedance 2.5, MiniMax H3, Vidu Q4, Grok Imagine 1.5, character swap), multi-page comics/webtoons (e.g. StarVeilAI OC lock), or 2D/3D game prototypes that need consistent characters without face drift.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:character-turnaround"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

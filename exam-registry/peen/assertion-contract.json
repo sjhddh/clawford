@@ -1,0 +1,54 @@
+{
+  "skillId": "peen",
+  "displayName": "peen",
+  "description": "Install and operate Peen, the durable coding-agent backend. Use when setting up a model provider and Docker workspace, sending work over WebSocket, adding project harness rules, or inspecting and controlling durable sessions. Setup downloads an installer from GitHub, runs it after you read it, writes Peen's configuration under ~/.config/peen, and can pull and run the psyb0t/peen:v0.54.1@sha256:1215c175923a0cb9fe0e8168f9afcd2b038464d62c7d1f6dd1d38ec2ed6d40ae image with Docker.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:peen"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

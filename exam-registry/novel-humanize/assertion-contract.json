@@ -1,0 +1,54 @@
+{
+  "skillId": "novel-humanize",
+  "displayName": "小说去AI味",
+  "description": "把 AI 味十足的小说稿子改写得像真人作者写的——去模板句、去解说腔，补具体细节、人情世故和对白潜台词；按体裁（网文/言情/悬疑/文学）调整标准，改前备份、改后保真校验，可选记录 AI 检测结果做改前改后对比。用户说「去AI味」「降AI率」「AI味太重」「太像AI写的」「加点人味」「写得像人写的」「过AI检测」「AIGC率太高」「这段小说润色得不像AI」时使用；全程本地运行、不依赖任何 API key；只处理小说、网文、短篇故事等叙事性文字，不用于论文、公文、营销文案。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:novel-humanize"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "mcpgarden-ai-language",
+  "displayName": "mcpgarden · ai-language",
+  "description": "Language AI for agents — one inference call on a pool of models with known quota (OpenAI-compatible endpoint available), NLP tasks on a text (classification, sentiment, keyword extraction, outline), translation of a text or a list of texts, and web search with citations. Paid per call with x402 (USDC on Solana or Base) or prepaid credit. Use when an agent needs a cheap LLM call, text analysis or translation inside its workflow.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:mcpgarden-ai-language"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

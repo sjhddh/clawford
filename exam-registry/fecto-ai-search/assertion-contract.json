@@ -1,0 +1,49 @@
+{
+  "skillId": "fecto-ai-search",
+  "displayName": "Fecto AI search (AEO/GEO)",
+  "description": "Get a website found, read and recommended by AI search: ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews and AI Mode. Use when the user asks about GEO, AEO, AI SEO or LLMO, showing up in ChatGPT or AI answers, why AI doesn't recommend them or recommends a competitor, or AI saying wrong things about their business. Fecto checks what stops AI search reading the site and fixes it at a fixed price, charged only for what Fecto's published checks prove on the live site. Every change is a pull request the owner reviews. Needs the Fecto MCP server.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:fecto-ai-search"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

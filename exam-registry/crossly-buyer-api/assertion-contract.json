@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-buyer-api",
+  "displayName": "Crossly Buyer API",
+  "description": "Build a shopper's app on the Crossly Buyer API (/v1/buyer/*) with a buyer OAuth token (buyer:* scopes, no PAT) and @crossly/buyer-sdk createBuyerClient. Covers catalog search, a listing, availability and shipping (buyer:catalog:read), the cart and its delivered quote (cart.addItem, cart.quote, taxComplete, meta.checkoutUrl), unattended POST /v1/buyer/checkout behind buyer:checkout:write and the per-key spending controls (GET/PUT /v1/buyer/checkout/controls), orders (list, eligibility, cancel, received, item-not-received case), feedback, integer-cents money, errors, rate limits, required idempotency and monitor webhook signatures. Use when writing code that acts on a person's own Crossly shopping, or when a Buyer API call returns 401, 402, 403 or 429.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-buyer-api"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

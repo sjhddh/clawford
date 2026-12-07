@@ -1,0 +1,49 @@
+{
+  "skillId": "trading-idea-analyst",
+  "displayName": "trading-idea-analyst",
+  "description": "Structured research process for generating and stress-testing trading ideas from the full macro picture instead of the latest headline. Use when the user asks for trade ideas, a market outlook, \"what should I look at\", a thesis check on a ticker or theme, or a review of an open position's thesis. Produces idea cards with thesis, stop, exit conditions and event risk, and keeps an idea log so ideas can be scored later. Works on its own with web search; optionally records ideas in the Trading Journal skill. Research aid, not financial advice.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:trading-idea-analyst"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

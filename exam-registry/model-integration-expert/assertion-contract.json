@@ -1,0 +1,54 @@
+{
+  "skillId": "model-integration-expert",
+  "displayName": "model-integration-expert",
+  "description": "此技能用于大模型选型、接入、本地化部署、推理排障与优化训练。当用户需要选模型、部署开源模型、接入 Ollama/WorkBuddy、评估内存与上下文、修复本地模型无响应或多轮对话变慢，以及进行微调、预训练和本地化改造时使用。核心能力包括硬件适配选型、部署配置生成、GET 正常但 POST 卡死的代理诊断、上下文与历史裁剪、思维链和流式转发修复、开源模型检索、升级追踪与自主学习进化。触发词：模型选型、模型接入、开源模型、本地部署、Ollama、本地模型慢、POST 卡死、代理劫持、内存占用、上下文、多轮对话记忆、微调、预训练、模型孵化、模型升级、模型习惯学习。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:model-integration-expert"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

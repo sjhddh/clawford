@@ -1,0 +1,54 @@
+{
+  "skillId": "crusoe-training",
+  "displayName": "crusoe-training",
+  "description": "Run the post-training lifecycle on Crusoe Intelligence Foundry. Prepare and validate chat-format datasets, launch supervised fine-tuning (SFT) jobs, monitor training runs, pick and download LoRA adapter checkpoints, and deploy base models or fine-tuned adapters to dedicated self-serve inference endpoints — all through Crusoe's OpenAI-compatible APIs. Use when the user wants to fine-tune or train a model on their data, create a LoRA adapter, upload a training dataset to Crusoe, deploy a fine-tuned model, or stand up a dedicated inference deployment.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crusoe-training"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

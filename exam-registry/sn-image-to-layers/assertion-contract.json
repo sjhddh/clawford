@@ -1,0 +1,54 @@
+{
+  "skillId": "sn-image-to-layers",
+  "displayName": "sn-image-to-layers",
+  "description": "Use when the user wants to split one image (poster, screenshot, single-page design) into independently editable layers, or needs occluded content rebuilt for later editing. Produces per-layer assets and a composite preview; an editable PPTX is an optional export delivered only when asked. Can also execute a layer plan the user already has. Uses only the host's own model and image tools, never an external API.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:sn-image-to-layers"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "industrial-drawing-reader",
+  "displayName": "Industrial Drawing Reader 0.1.6",
+  "description": "本机工业图纸识图：管道仪表图（P&ID）符号、工艺流程图管线拓扑、位号与介质提取，输出带置信度 JSON，不联网、不上传图纸。需人工复核，欢迎分享实操效果。触发词：P&ID、管道仪表图、工艺流程图、工业图纸识图、阀门、仪表、位号提取、管线拓扑。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:industrial-drawing-reader"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

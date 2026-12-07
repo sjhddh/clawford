@@ -1,0 +1,54 @@
+{
+  "skillId": "wirecat-zoom",
+  "displayName": "Zoom Cli",
+  "description": "The owner's Zoom meetings through zm: sync transcripts, summaries, chat and recordings into the local store, prepare a briefing, and create, change or cancel a Zoom meeting when the owner asks. To find what was said or decided in a meeting (even when the question names Zoom), start with `wcat search all`; zm's own search is the fallback when wcat is not installed. Not for joining calls.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wirecat-zoom"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

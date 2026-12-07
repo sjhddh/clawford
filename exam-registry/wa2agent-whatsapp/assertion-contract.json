@@ -1,0 +1,49 @@
+{
+  "skillId": "wa2agent-whatsapp",
+  "displayName": "wa2agent: read WhatsApp chats",
+  "description": "Read the user's WhatsApp chats through wa2agent, a hosted read-only connector. Use when the user wants you to read, summarize or watch their WhatsApp chats or groups (family, school, work), turn WhatsApp messages into tasks, events or follow-ups, or connect WhatsApp to you. It cannot send WhatsApp m",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wa2agent-whatsapp"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

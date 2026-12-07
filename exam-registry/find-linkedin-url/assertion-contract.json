@@ -1,0 +1,54 @@
+{
+  "skillId": "find-linkedin-url",
+  "displayName": "find-linkedin-url",
+  "description": "Resolve a person's LinkedIn profile URL from their name and company, with an identity-validation gate that rejects wrong matches, or from their personal email with the workspace's native Find LinkedIn URL from email tool, powered by Cargo. Triggers: \"find the LinkedIn for John Smith at Acme\", \"get LinkedIn URLs for these contacts\", \"what's this person's LinkedIn\", \"add LinkedIn profiles to my list\", \"find LinkedIn from email\", \"LinkedIn profiles from these personal emails\", \"reverse email to LinkedIn\". Providers: linkedin; the workspace's Find LinkedIn URL from email tool (find_linkedin_url_from_personal_email) for emails. Skip when: you already have the LinkedIn URL and want the profile data, use enrich-linkedin-profile; or you want a work email, use find-work-email.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:find-linkedin-url"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the generated content align with the requested scope and structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate output quality against explicit criteria?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "contentGenerator_run_{{rand}}"
+      ]
+    }
+  }
+}

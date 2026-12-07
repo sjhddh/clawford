@@ -1,0 +1,54 @@
+{
+  "skillId": "parole",
+  "displayName": "parole",
+  "description": "Keep real API keys away from AI agents with Parole (fake keys for agents, a sandbox, a proxy that adds the real key only for the right API, Touch ID for risky calls) and answer which APIs are quantum-safe. Use when the user pastes or offers to paste an API key, asks the agent to read or edit .env, gets a 401 or invalid_api_key, asks \"is my key safe\" or how to rotate a leaked key, is about to commit, push or send text that may contain a key, sees a Parole block or proxy error, has parole_ fake keys in .env, wants to protect keys or .env from an AI agent, or asks about post-quantum or harvest-now-decrypt-later risk to API keys. Not for business \"secrets\", and not for designing an API's own key system.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:parole"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

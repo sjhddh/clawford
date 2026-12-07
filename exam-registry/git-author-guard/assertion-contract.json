@@ -1,0 +1,54 @@
+{
+  "skillId": "git-author-guard",
+  "displayName": "git-author-guard",
+  "description": "Git 提交署名守卫。两类检查：①检测 shell 环境里 GIT_AUTHOR_*/GIT_COMMITTER_* 四个 环境变量对 git config 身份的静默覆盖（沙箱/Agent 环境常见陷阱，提交前跑一次就知道 会不会署错名）；②扫描近期提交，列出作者或 committer 不符合预期身份的提交，push 前 核验署名。Git commit identity guard: detect env-var identity overrides before committing, and audit recent commit authorship before pushing. 触发词：提交署名, git 身份, 作者检查, 署名检查, commit 作者, author check, GIT_AUTHOR, GIT_COMMITTER, 提交前检查, push 前核验, 署名审计, identity guard。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:git-author-guard"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

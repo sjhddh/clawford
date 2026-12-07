@@ -1,0 +1,54 @@
+{
+  "skillId": "pixvibe",
+  "displayName": "PixVibe",
+  "description": "Compress, convert, resize, crop or upscale images, PDFs and videos, convert PDF pages to images or images to PDF, remove image backgrounds or photo metadata, and make passport / ID photos, all inside the user's own browser with PixVibe (pixvibe.ai). Files added from the user's device are processed in the browser tab and never uploaded, so use it for private files such as contracts, scanned documents, IDs and personal photos, or whenever no local tool for the job is installed. Free, no account needed for one file at a time. Needs a browser the agent can drive.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:pixvibe"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-cross-chain",
+  "displayName": "Cross-chain Move (ChordSI)",
+  "description": "Moves a token from one chain to another (and can swap on the way): USDC from Arbitrum to Monad, ETH from Base to Ethereum, USDC on Monad into NVDA on Robinhood Chain. Between Monad, Robinhood Chain and Arc it uses Chord's own plan (its router on each side, Circle CCTP or Relay in the middle); between other chains it uses Relay or LI.FI end to end. Shows what arrives, the minimum, every fee, the wait and who pays gas, then, after the person's yes, returns the UNSIGNED steps for their wallet and tracks the move until it lands. Use when the user wants to bridge, move or send a token to another chain, or asks what a move costs. Not for swaps on one chain (swap), Solana, or sending to another person. Never signs or moves funds.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-cross-chain"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

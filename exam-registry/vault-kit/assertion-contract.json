@@ -1,0 +1,54 @@
+{
+  "skillId": "vault-kit",
+  "displayName": "Vault Kit — Self-Growing Knowledge Base",
+  "description": "Chinese: 维护自增长 Markdown/Obsidian 知识库时用：先跑只读报告（孤儿页、待编译队列），再生成目录索引、主题枢纽与大目录 README；生成文件不改，改源头。English: Use when maintaining a self-growing Markdown/Obsidian vault — run read-only reports first (orphans, ingest queue), then generate folder indexes, theme hubs and large-folder READMEs; never edit generated files, fix the source.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:vault-kit"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

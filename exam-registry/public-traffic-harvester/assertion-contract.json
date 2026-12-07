@@ -1,0 +1,49 @@
+{
+  "skillId": "public-traffic-harvester",
+  "displayName": "获客猎手",
+  "description": "当用户需要从公域流量到销售线索的完整获客链路时使用本技能。当用户想监控对标账号作品、借势热榜获客、筛选高意向评论时也应触发。即使用户未说\"获客\"\"线索挖掘\"，只要表达\"找客户\"\"拓展销售\"等意图即应激活。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:public-traffic-harvester"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

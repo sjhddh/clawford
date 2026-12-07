@@ -1,0 +1,54 @@
+{
+  "skillId": "lobstr-io",
+  "displayName": "lobstr.io",
+  "description": "Get structured data from websites with lobstr.io: local businesses and their reviews (Google Maps, Yelp, TripAdvisor), hotels and stays (Booking.com, Airbnb, Expedia), homes and other listings, products and their prices, news, videos on YouTube, posts and profiles on X, the contacts on a company's website, and more each week. One call returns one page of records as JSON, with the same fields every time, at a fixed price in credits. Use it when the user needs current records from a website, even when they do not name lobstr.io.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:lobstr-io"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

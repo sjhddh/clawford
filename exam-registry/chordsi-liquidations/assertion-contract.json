@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-liquidations",
+  "displayName": "Liquidations (ChordSI)",
+  "description": "Lists the lending positions on Monad closest to liquidation, read from Chord's own index of every borrower on Aave V3, Morpho and Euler V2: account, protocol, debt, collateral, health factor, and a state (liquidatable now, at the edge, close, watch). Drops dust by default ($1,000 debt and up), sets bad debt (no collateral left) and rows the index stopped re-reading apart, and sums debt at risk per protocol. Filters by protocol, minimum debt, health factor and account; can name the token borrowed in each Morpho market or Euler vault. Covers Monad only. Use when the user asks \"which positions are about to be liquidated\", \"liquidation risk on Aave Monad\", \"is this account safe\", \"how much debt is near liquidation\". Not for other chains or other lenders, price predictions, or running liquidations. Read only; never signs or moves funds.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-liquidations"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

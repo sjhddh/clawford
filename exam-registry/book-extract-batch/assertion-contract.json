@@ -1,0 +1,49 @@
+{
+  "skillId": "book-extract-batch",
+  "displayName": "book-extract-batch",
+  "description": "书籍萃取批处理编排 skill：一次输入 1~4 本书名，自动完成「WebSearch 事实核验 → 按元层基座版 v3 直出 13 段完整版 md（深度/轻量双模）→ 并行蒸馏提速 → 结构闸自动质检(check_extract.py) → 单道预览闸确认 → 封装 COS 上传入库 → 总目录自动 REPLACE 更新」。 吸取 bookbone 抽骨架思想，但产出形态直接是「榨干一本书：XXX」元层基座版 md（非独立 skill 文件），并固化 ima-mcp-cos-upload 的签名算法与全部已知坑。 触发词：「萃取《XX》」「批量萃取 N 本」「书籍蒸馏入库」「榨干一本书」「续萃下一批」。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:book-extract-batch"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

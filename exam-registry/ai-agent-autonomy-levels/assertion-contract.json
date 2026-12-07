@@ -1,0 +1,54 @@
+{
+  "skillId": "ai-agent-autonomy-levels",
+  "displayName": "AI Agent Autonomy Levels",
+  "description": "Decide how much autonomy an AI agent should get for each business task - suggest-only, human approval, veto window or fully automatic. Applies the Sheridan-Verplank 10 levels of automation, Parasuraman's four-stage model and Bainbridge's Ironies of Automation to produce a per-task autonomy policy with approval gates, human-in-the-loop oversight and evidence-based promotion and demotion rules. Use when setting AI agent permissions, deciding what an agent may do without asking, designing human-in-the-loop review, planning an AI automation rollout, or auditing agent guardrails in OpenClaw, Hermes, Claude or any other agent.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:ai-agent-autonomy-levels"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

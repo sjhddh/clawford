@@ -1,0 +1,54 @@
+{
+  "skillId": "make-ai-understand-you",
+  "displayName": "让AI听懂你的话",
+  "description": "你有没有过这种崩溃——跟 AI 说了半天，它给的东西完全不是你想要的？本技能用一问一答的方式，把你脑子里模糊的想法盘问成一份清晰的需求稿：目标、背景、输入、输出、边界、验收标准六件齐，最后产出一份可直接粘给任何 AI 的需求文本。不用学提示词工程，答问题就行。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:make-ai-understand-you"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skillId": "alibabacloud-sysagent",
+  "displayName": "alibabacloud-sysagent",
+  "description": "SysAgent is a system operations expert for Linux instances on Alibaba Cloud. Covers system diagnostics (CPU, memory, disk I/O, network issues and OOM), kernel crash analysis (vmcore, panic and lockups), health checks (instance inspections and system risks), CPU/GPU profiling (slow training, inference and hotspots), system security (CVE queries and kernel vulnerability assessment), OS distribution customization and delivery (branding and bootable ISO images), and Java runtime diagnostics (GC logs, heap dumps, thread dumps and JFR). Use this skill whenever the user needs to diagnose high CPU, memory pressure, I/O latency or packet loss; investigate a kernel crash; inspect instance health; locate workload performance bottlenecks; assess whether a CVE affects their systems; customize or build an OS image; or investigate Java memory leaks, long GC pauses or thread contention using SysAgent via the Alibaba Cloud CLI.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-sysagent"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "web-distill-kit",
+  "displayName": "web-distill-kit",
+  "description": "把网页内容完整蒸馏萃取为干净 Markdown 并可产出结构化萃取卡。主路用 Jina Reader（r.jina.ai，免费，自动渲染 JS），降级路 markitdown/内置网页抓取。适合：复杂/动态/需登录外网而打不开的页面、批量网页萃取、公众号/知乎/小红书等分享页转干净正文。触发场景：用户要求'蒸馏这个网页''网页转Markdown''抓取并萃取页面内容'（批量或复杂页面时优先用本 skill）。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:web-distill-kit"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

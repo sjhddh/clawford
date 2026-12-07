@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-calendar",
+  "displayName": "Market Calendar (ChordSI)",
+  "description": "Lists what is scheduled to move markets in the days ahead: company earnings (every US company worth $10B or more and every company Chord has a stock token for, with the EPS forecast and before open or after close), Fed rate decisions, high impact economic releases with forecast and previous figures (CPI, payrolls, PMIs), and days the US stock market is closed. Up to 31 days ahead, filed by New York calendar day. Use when the user asks what is coming this week, when a company reports, when the Fed meets, when CPI or jobs data is out, or whether the market is open on a date. Not for past results, prices or news. Read only; never signs or moves funds.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-calendar"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

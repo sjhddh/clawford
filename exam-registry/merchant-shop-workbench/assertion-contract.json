@@ -1,0 +1,54 @@
+{
+  "skillId": "merchant-shop-workbench",
+  "displayName": "merchant-shop-workbench",
+  "description": "电商商家工作台，按平台分组：拼多多、抖店。上游通道三条：至尊宝 MCP 负责拼多多/抖店店铺与商品查询、批量上下架、批量改价、批量改标题、批量删除（高风险，默认只预览）；飞影 MCP 负责商品图、场景图、套图、详情页、短视频生成；晓风 HTTP 负责抖店复制上货（链接铺货、数据包、多店铺货、组合铺货、授权复制）、商品批量修改、竞品复刻和店群管理。所有写操作先预览、经用户确认后执行，并输出带商品明细的工作日志。凭证由用户自备，上游费用各扣各的。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:merchant-shop-workbench"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

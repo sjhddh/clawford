@@ -1,0 +1,54 @@
+{
+  "skillId": "agentic-weighbridge",
+  "displayName": "Agentic Weighbridge",
+  "description": "Use when an agent is about to pay an unfamiliar x402 endpoint. Weigh the live endpoint first with unpaid probes (GET by default; POST only with an explicit flag) that read the 402 challenge, the v2 shape, accepts[], the discovery manifest and the OpenAPI document, and print PASS/FAIL/ERROR per check. The local weigher runs on the Python 3 standard library alone, with no payment path, no wallet, no key material, no environment read, and no file written unless you name an output directory with --out. Verifying a signed verdict offline needs the cryptography package, which the package documents. It also covers how to obtain that verdict document from the hosted arena, how to verify it against a PINNED public key, and the fact that the hosted call is settled by your own x402 client rather than by this package.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:agentic-weighbridge"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

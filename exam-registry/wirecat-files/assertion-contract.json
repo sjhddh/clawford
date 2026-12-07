@@ -1,0 +1,54 @@
+{
+  "skillId": "wirecat-files",
+  "displayName": "Files Cli",
+  "description": "Bring the owner's notes folders, Obsidian vaults, PDF and Word documents, spreadsheets, scans and recordings into the WireCat store with files, and keep the owner's own notes: add or sync a folder, import files, write a note about a person or a project. To find or read what a note or document says, start with `wcat search all`; `files search` is the fallback when wcat is not installed.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wirecat-files"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

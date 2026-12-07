@@ -1,0 +1,54 @@
+{
+  "skillId": "crossly-storefront-shop",
+  "displayName": "Crossly Storefront shop",
+  "description": "Manage a seller's own Crossly storefront over the API. Covers the store website (GET /v1/storefront/site, PUT /v1/storefront/site/draft, POST /v1/storefront/site/publish, versions, on/off, starters, ListingSource product rails) and the Crossly Shop profile (/v1/storefront/profile). Also store go-live requirements, discount codes (/v1/discount-codes with percent, fixed, free shipping, buy X get Y, spend tiers, set price; limits, schedule, unique codes, redemptions), automatic buy-more-save-more discounts (/v1/automatic-discounts) and hosted product feeds for Google Merchant Center, Meta, TikTok, Pinterest, Bing and others (/v1/product-feeds with secret URLs, rotation, validation report, per-item overrides). Use when building or publishing a seller's Crossly site, running promo codes or sales on the Crossly Shop, or feeding Crossly listings to Google Shopping and other ad channels.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:crossly-storefront-shop"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

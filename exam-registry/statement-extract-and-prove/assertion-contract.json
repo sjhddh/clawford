@@ -1,0 +1,54 @@
+{
+  "skillId": "statement-extract-and-prove",
+  "displayName": "statement-extract-and-prove",
+  "description": "BankGPT skill for extracting transaction rows from bank, credit card, and brokerage statement PDFs and table rows from invoices and vendor price lists into CSV or Excel. Checks extracted rows against printed balances, totals, and counts when available. Use for requests such as \"BankGPT bank statement to Excel\", \"BankGPT statement extraction\", \"BankGPT 银行流水转 Excel\", or equivalent unbranded requests to extract PDF tables, prepare statement data for QuickBooks or Xero, or investigate missing rows, incorrect signs, or balances that do not tie.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:statement-extract-and-prove"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

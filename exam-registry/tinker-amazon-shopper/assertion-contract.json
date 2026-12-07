@@ -1,0 +1,49 @@
+{
+  "skillId": "tinker-amazon-shopper",
+  "displayName": "amazon-shopper",
+  "description": "Amazon shopping that ends in a decision, not a page of links. It tries several phrasings of your query, reads the size and strength out of each listing, and ranks on the number that decides the buy: €/kg of active ingredient, €/GB, €/kg. Only products whose page says they can be bought are ranked; the ones it could not check are listed apart as unknown. A strength counts only when the listing states it or you confirm it. It reads the public pages of amazon.es with no account and no cookies, and has no code that buys, logs in or changes anything. To understand a listing it sends product titles, page text and sometimes the product photo to a command-line LLM client that runs with no tools (claude by default, AMAZON_SHOPPER_LLM_CMD picks another or none) and uses the account that client is signed in to. Optional and off until you set it up: Apify, a paid scraper that receives your search terms, with your own token or through a local Secret Keeper proxy. Use when the user asks \"find me X on Amazon and tell me the best deal\" or \"best price per kg/GB of X\". Not for live price tracking or anything that needs your account. It copies the delivery text a search page shows to a visitor with no account, which is not a promise for your address. Built for the TinkerClaw fork: github.com/globalcaos/tinkerclaw.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:tinker-amazon-shopper"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

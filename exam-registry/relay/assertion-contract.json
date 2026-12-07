@@ -1,0 +1,54 @@
+{
+  "skillId": "relay",
+  "displayName": "relay",
+  "description": "Use when one QA/dev engineer runs the whole dev+test lifecycle with a team of AI assistants: a supervisor dispatches, specialists each own one external write channel, and parallel helpers scale out — covering requirement → cases → review → data → execution → report → defects → notify → release. Before delivery a scoring gate checks the flow was followed and re-runs until it passes (default 80). Model-agnostic. (中文文档见 https://innonestx.github.io/relay/ 的语言切换。)",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:relay"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

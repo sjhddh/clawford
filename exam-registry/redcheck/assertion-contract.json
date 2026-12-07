@@ -1,0 +1,54 @@
+{
+  "skillId": "redcheck",
+  "displayName": "RedCheck",
+  "description": "Publish gate that reports a rejection rate instead of a pass rate. Deterministic exact-match verifier (no LLM judge), locked-protocol task registry, mutation matrix with oracle positive controls, per-family negative controls for code and answer tasks, a coverage meta-audit that lists every skipped file and every read failure, and semantic contamination probes with reversal arms. Use when publishing or reviewing an AI skill, before trusting a green check, or when a gate feels too easy to pass. Not a runtime guardrail; it grades the harness, not an agent's live tool calls.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:redcheck"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

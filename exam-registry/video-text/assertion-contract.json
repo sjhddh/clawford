@@ -1,0 +1,54 @@
+{
+  "skillId": "video-text",
+  "displayName": "Video Text — 画面文字提取与分区分析",
+  "description": "视频画面文字提取与分区分析（本地处理，不上传）。从 mp4/mov/mkv 里逐帧读画面上的字，按区域分（顶部/底部/中间），区分固定层（水印、台标、常驻标题）和内容层（真正在变的字幕/标题），导出 SRT 字幕和 markdown 报告。能力：画面 OCR、烧录字幕转 SRT、水印与台标识别、逐帧文字量曲线、内容层清单、分区统计。触发：视频字幕、提字幕、字幕提取、画面文字、视频里的字、OCR 视频、视频转文字、烧录字幕、硬字幕、水印在哪、台标、视频里写了什么、这条片子讲了什么、素材审查、片头片尾文字、字幕导出。只读本地文件，不联网、不上传、不改原视频。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:video-text"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "code-master",
+  "displayName": "code-master",
+  "description": "当接到写代码、改 bug、重构、调试、代码审查、理解陌生项目、制定技术方案、补测试、性能优化或安全排查等编程任务时触发。它先只读摸清现场，再按任务档位决定仪式轻重，从根因施工、用证据验收、把教训沉淀成下次能用的规则；覆盖依赖图谱、规划门禁、威胁建模、生产就绪、模型应用安全、跨会话记忆与自主学习进化；尤其适合要求\"先看清再动手\"\"没有证据不算完成\"\"需要跨会话接续\"的场景。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:code-master"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

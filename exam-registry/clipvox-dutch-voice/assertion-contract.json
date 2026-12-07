@@ -1,0 +1,54 @@
+{
+  "skillId": "clipvox-dutch-voice",
+  "displayName": "ClipVox Dutch voice notes",
+  "description": "Transcribe Dutch voice notes (WhatsApp / Telegram Ogg/Opus, also wav, mp3, webm, flac, m4a) to text with ClipVox. Pay per clip with x402 in USDC on Base, $0.01 per voice note up to 2.5 min. No API key, no account. Measured 10.4% WER on real Dutch speech as WhatsApp-style Ogg/Opus.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:clipvox-dutch-voice"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

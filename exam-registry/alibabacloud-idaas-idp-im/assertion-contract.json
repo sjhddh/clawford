@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-idaas-idp-im",
+  "displayName": "alibabacloud-idaas-idp-im",
+  "description": "IDaaS administrator-side assistant for onboarding identity providers (IDPs) in both directions - inbound (pull, syncing DingTalk / WeCom / Feishu (Lark) contacts into IDaaS) and outbound (push, IDaaS organizations/accounts into their address books). Use whenever the user mentions configuring an IDP, binding DingTalk/WeCom/Feishu as an identity source, syncing the address book into IDaaS, pushing IDaaS accounts to these platforms, enabling QR code logon, or automating IDP setup via CLI. Supported IDP types: DingTalk / WeCom / Feishu (Lark) only - OIDC, SAML, AD and LDAP are out of scope (onboarding, changing, verifying, even reading); decline and redirect to official IDaaS docs. Covers sync and authentication - per-type prerequisites (trusted domains, egress IPs), field mapping and match keys, sync deletion risks. Dual execution mode - cli (executes on the user's behalf, writes confirmed first) or manual (console steps). Credentials never pass through the conversation (never requested, echoed, or stored).",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-idaas-idp-im"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

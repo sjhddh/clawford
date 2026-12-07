@@ -1,0 +1,54 @@
+{
+  "skillId": "huawei-cloud-demo-vpc-list",
+  "displayName": "huawei-cloud-demo-vpc-list",
+  "description": "1. Demo skill：通过 KooCLI 只读查询华为云虚拟私有云（VPC）列表，用于验证 skill 规范与安全基线（GET /v1/{project_id}/vpcs — hcloud VPC ListVpcs --cli-region=<region>）。 2. 触发词（Triggers include）：\"VPC 列表\"、\"查询虚拟私有云\"、\"VPC 名称清单\"、 \"VPC 网段盘点\"、\"list VPC\"、\"VPC list\"、\"query VPC\"；需要核对 VPC 名称 / 网段 / 状态清单，或作为其他技能预查 VPC id 的前置步骤；不承接任何写操作。 3. 输出模式：默认表格（id / name / cidr / status / enterprise_project_id / created_at），--json 原始数组，--names-only 名称清单。 4. 严格只读：写意图守卫在参数解析阶段拦截 create / delete / update / associate 等变更词汇，唯一可执行的 API 为 ListVpcs（GET）。 5. 凭据由 KooCLI profile 或环境变量提供，脚本从不读取、回显或落盘 AK/SK； region 默认 cn-north-4，可用 --region 覆盖并支持 marker 自动翻页。 6. 前置条件：KooCLI（hcloud）已安装并完成凭据配置，IAM 具备 vpc:vpcs:list 只读权限，Python 3.8+（仅标准库）。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:huawei-cloud-demo-vpc-list"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

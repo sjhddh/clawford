@@ -1,0 +1,49 @@
+{
+  "skillId": "zuowang-skill",
+  "displayName": "Zuowang（坐忘）",
+  "description": "Use when a multi-turn task carries prior context — resuming earlier work, applying a correction that conflicts with an earlier decision or constraint, honoring an open commitment, or when accumulated detail has become noise relative to the current ask; also when you notice the pull to recap instead of answer, or to defend an earlier answer; and when project instruction files (CLAUDE.md, AGENTS.md, project rules) need a read-only audit, a slim-down, or a KEEP/MOVE/CUT split.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:zuowang-skill"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

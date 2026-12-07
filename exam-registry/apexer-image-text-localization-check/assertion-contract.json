@@ -1,0 +1,54 @@
+{
+  "skillId": "apexer-image-text-localization-check",
+  "displayName": "apexer-image-text-localization-check",
+  "description": "图上外文检查（跨境商品图本地化）。用户的商品图、海报或详情图上有英文、日文、德文、西班牙文等外文，或者用 AI 生成了带外文的图片时使用：检查拼写语法、乱码、单位和尺码体系、数字格式、与 listing 文字是否一致，以及需要母语人士复核的地方，输出问题表和修改后的文字。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:apexer-image-text-localization-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

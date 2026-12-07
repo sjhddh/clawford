@@ -1,0 +1,49 @@
+{
+  "skillId": "ga4-analytics",
+  "displayName": "ga4-analytics",
+  "description": "Google Analytics 4, Search Console and Indexing API toolkit: site traffic, top pages, traffic sources, demographics, real-time visitors, search queries, SEO page performance, index status, re-index requests, and (only with explicit confirmation) requests to remove a URL from Google's index. Use when the user asks about their site's traffic, search queries or indexing. Uses the user's own Google service account from .env for one GA4 property and one Search Console site. Saves nothing to disk unless SAVE_RESULTS=true.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:ga4-analytics"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

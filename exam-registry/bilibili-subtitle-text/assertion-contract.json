@@ -1,0 +1,49 @@
+{
+  "skillId": "bilibili-subtitle-text",
+  "displayName": "B站字幕提取 · Bilibili subtitles to text",
+  "description": "B站字幕提取 / Bilibili subtitles to text. 用户要拿到一条 B 站视频的字幕文字（BV 号、bilibili.com/video 链接、b23.tv 短链或整段分享文字），用来复制、翻译、做字幕稿或交给 AI 继续处理时使用。视频有 UP 主字幕就用字幕，没有就做语音识别，每段带开始时间。只读口播，最省钱：每开始 2 分钟 1 积分，不收基础积分。不登录 B 站、不要 Cookie、不下载视频；读不了不扣费。需要 LinkDigest API Key（注册送 10 积分，不用绑卡）。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:bilibili-subtitle-text"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

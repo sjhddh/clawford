@@ -1,0 +1,49 @@
+{
+  "skillId": "agentnomos-governance-preflight",
+  "displayName": "AgentNOMOS Governance Preflight",
+  "description": "NOMOS Trust: a fail-closed governance preflight before consequential AI-agent actions, with evidence checks, offline payment-receipt verification guidance, trust and revocation semantics, and rules for safe agent-to-agent communication. Advisory and read-only.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:agentnomos-governance-preflight"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

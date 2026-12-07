@@ -1,0 +1,54 @@
+{
+  "skillId": "layman-translator",
+  "displayName": "layman-translator",
+  "description": "面向中文技术书与开源文档的「去 AI 味」二创工作流 Skill + 零依赖 Python 质检脚本。当用户说\"去AI味/去掉AI写作腔/消除翻译腔/改写技术章节/二创原稿/洗稿件/统一术语口径\"或点名 layman-translator 时使用；按第零道格式统一、第一道改写、第二道只删不添减法、第三道事实锚对齐复核执行，确保数字代码专名不丢失。不用于外文翻译、从零无中生有写作或常规润色。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:layman-translator"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

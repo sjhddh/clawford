@@ -1,0 +1,54 @@
+{
+  "skillId": "noland-context-capsules",
+  "displayName": "noland-context-capsules",
+  "description": "Find, preview and download dated, checksummed reference datasets (Noland Context Capsules) through a hosted MCP server or REST API. Use when a task needs current LLM and cloud GPU pricing, browser or web platform support tables, or other verified reference data packs, and you want sourced rows with verification status instead of scraping web pages. Includes free sample capsules that need no account or payment.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:noland-context-capsules"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

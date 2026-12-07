@@ -1,0 +1,54 @@
+{
+  "skillId": "auto-publish-2",
+  "displayName": "Auto Publish",
+  "description": "Publish finished videos as short clips through Synoclips (clips.synofex.com) to connected YouTube, Instagram, TikTok and Facebook accounts. Takes a video file from this computer (mp4, mov, mkv or webm, for example the long video made with long-video-generation-using-free-clips) or a YouTube, Twitch or Kick link, makes vertical clips, reviews them against the brand rules, builds a checked posting plan from the content calendar, and after the user approves the exact list, schedules or posts each clip and logs the result. Use this skill whenever the user wants to publish, post, schedule or auto-post a video or its clips, mentions Synoclips or clips.synofex.com, asks to \"publish my video\", \"schedule my clips\", \"post the shorts\", \"auto publish\", or asks what is scheduled or why a post failed.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:auto-publish-2"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

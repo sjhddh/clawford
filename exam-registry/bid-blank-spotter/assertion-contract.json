@@ -1,0 +1,54 @@
+{
+  "skillId": "bid-blank-spotter",
+  "displayName": "标书漏填速查",
+  "description": "投标文件发出前的漏填漏项速查工具。你把标书内容粘给本技能（或让它读文件），它按五类检查清单逐项核对：占位符残留、资质证照、商务条款、签署栏、格式规范，出「红/黄/绿」三级检查报告——红色是发出去就废标的漏填，黄色是扣分项，绿色是通过项。只做检查，不代写、不修改原文。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:bid-blank-spotter"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

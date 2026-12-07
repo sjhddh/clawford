@@ -1,0 +1,54 @@
+{
+  "skillId": "tinker-ask-session",
+  "displayName": "ask-session",
+  "description": "Before you rebuild something, ask the session that already built it. This skill keeps a searchable local catalogue of every past Claude Code session (what the owner asked, which files it edited, how it ended) and can wake one of them, read-only, to answer a question from its own memory, often in under a minute. Use it whenever you are about to write a script, a fix or a design that may already exist, when you catch yourself asking 'what did we decide about X', 'why is it done this way', 'how did we do X last time', 'who worked on X', 'where did that file come from', or when a search through code and notes keeps coming back thin, and whenever the prompt's note says the harness is already asking a past chat (run the `answer <wake-id>` command it gives). The session that did the work still holds the reasoning that never reached a commit message.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:tinker-ask-session"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "wxm-assistant",
+  "displayName": "旺小美数据助手",
+  "description": "查询旺小美客户、盘客、数据、组织四大版块。用户要查客户分组/详情/沟通轨迹、待盘客/已盘客/撤销任务及AI建议、到访成交/意向/未成交原因/录音与变美计划和盘客执行率/风险统计，或员工列表/接诊表现/员工总结/历史总结/接待旅程时使用。同时保留录音、接访/接诊、变美计划、未及时发送提醒和咨询总结查询。适用于顾问和经理查询旺小美业务数据；不用于通用客户话术、独立录音故障日志排查或未经授权的业务修改。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:wxm-assistant"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

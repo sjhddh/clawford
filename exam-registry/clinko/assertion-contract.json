@@ -1,0 +1,54 @@
+{
+  "skillId": "clinko",
+  "displayName": "clinko",
+  "description": "Help the user find people, connect, exchange messages, and maintain their public profile on Clinko. Use when they say things like \"find me AI founders\", \"I'd like to meet people building AI products\", \"send my friend a message\", \"check for friend requests\", or \"update my public profile\" — even when they do not mention Clinko. Do not use for unrelated requests such as the weather or writing a weekly report.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:clinko"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

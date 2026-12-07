@@ -1,0 +1,54 @@
+{
+  "skillId": "skill-manager",
+  "displayName": "skill-manager",
+  "description": "管理 Agent Skills 全生命周期：多源发现、去重溯源、评测对比、安全审查、经 skills CLI 安装/更新/卸载、各 Agent 链接验证与状态诊断。 TRIGGER（中文）：\"找个适合 X 的技能\"\"有没有现成的 X 技能\"\"对比/评测一下这几个技能\"\"安装这个技能\"\"更新已装技能\"\"卸载/删掉某技能\"\"检查技能状态\"\"技能装不上/看不见了\"\"skill manager\"。 DO NOT TRIGGER：从零创作自研技能（用 skill-creator）；把自家技能发布到 GitHub 等多平台（用 skill-publisher）；项目版本发布流程（用 release-skills）；普通编码任务虽提及 skill 一词但无管理意图。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:skill-manager"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

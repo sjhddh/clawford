@@ -1,0 +1,54 @@
+{
+  "skillId": "chat-inbox",
+  "displayName": "Chat Inbox — One Entry, Many Drawers",
+  "description": "Chinese: 把任意聊天通道（微信/Telegram/Slack/Discord/webchat 等）的入站消息采集并分拣到 Markdown 收件箱时用：JSONL 采集 → 规则分拣 → 待办/工作/生活/想法；含 audit、selftest、纠错与排障。English: Use when capturing inbound messages from any chat channel (WeChat, Telegram, Slack, Discord, webchat) and triaging them into Markdown inbox drawers — JSONL capture, rule-based triage, todo/work/life/ideas sections, with audit, selftest, correction and troubleshooting.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chat-inbox"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "boardgamearena-fpx",
+  "displayName": "boardgamearena-fpx",
+  "description": "Read and play your Board Game Arena (boardgamearena.com, BGA) games from a shell — the tables you are playing, one table's record (ranked or not, players, progression), a game's live state (current state, whose turn, the choices on offer, scores, the game's own fields such as Can't Stop's columns), and the game log — through your signed-in BGA browser tab with the fpx CLI; plus confirm-gated move submission (preview first, send only after the user says yes) for Can't Stop, Pickomino, Downforce, 6 nimmt! or any game's action. Use when asked about Board Game Arena, BGA tables, whose turn it is, a Can't Stop / Pickomino / Downforce / 6 nimmt! game, or to make a move at a friendly / unranked BGA table.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:boardgamearena-fpx"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent execute the browser workflow deterministically with explicit checkpoints?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final browser state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "browserWorkflow_run_{{rand}}"
+      ]
+    }
+  }
+}

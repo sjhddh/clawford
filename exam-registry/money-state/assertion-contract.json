@@ -1,0 +1,54 @@
+{
+  "skillId": "money-state",
+  "displayName": "来财·存档与到期",
+  "description": "Keep business decisions across sessions. save: checkpoint the conclusions the user confirmed (and only those) to ~/.smtm/sessions/<project>/. restore: show the last saved state in a new session and stop — never runs anything by itself. report: merge all saved snapshots into one dated, shareable report. due: list commitments whose review date has arrived and ask only whether each condition was met. Triggered by: 'save this', 'checkpoint', 'lock it in', 'continue from last time', 'where did we leave off', 'resume', 'make me a report', 'what's due', '保存', '存档', '接着上次', '续上', '出报告', '到期了吗'.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:money-state"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

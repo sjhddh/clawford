@@ -1,0 +1,54 @@
+{
+  "skillId": "chart-ui-qa",
+  "displayName": "chart-ui-qa",
+  "description": "前端图表/报表页面的发布前 UI 质检流程。当用户报告 HTML 报表、Chart.js/ECharts 图表页面存在 UI 错误（图表不渲染、标签重叠、页面横向溢出、图例爆炸）时使用。用无头 Chrome 几何探针 + 截图分段目检定位并验证修复。触发词：图表审查、UI 错误、截图检查、chart QA、review charts。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chart-ui-qa"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

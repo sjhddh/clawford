@@ -1,0 +1,49 @@
+{
+  "skillId": "restosignals",
+  "displayName": "RestoSignals",
+  "description": "Find restaurants, bars and cafés 1–6 months BEFORE they open, as a scored lead list. Use whenever the user wants new/upcoming/soon-to-open food & beverage venues, restaurant opening leads, pre-opening prospects for a city or state, or to watch an area for new openings. RestoSignals fuses government open-data (liquor licenses, food permits, new-business filings) into one deduped venue with an opening_score (0–100). US only; live states are returned by the `coverage` call. Not for already-open restaurant listings, reviews, or menus.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:restosignals"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

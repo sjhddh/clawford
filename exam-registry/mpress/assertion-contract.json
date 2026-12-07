@@ -1,0 +1,54 @@
+{
+  "skillId": "mpress",
+  "displayName": "WeChat Article Publisher",
+  "description": "把 Markdown 或纯文本排成微信公众号图文并推进草稿箱的 Skill。当用户说\"公众号排版/微信图文/推文排版/排成公众号格式/生成封面图/推到草稿箱/一键发布到公众号\"时使用；产出内联 HTML、layout.json、1800×766 封面，可只本地生成（不联网）或直连公众号草稿箱。渲染为纯脚本、结果确定（同输入同输出）。不用于改写文章内容，不自动群发。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:mpress"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the generated content align with the requested scope and structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate output quality against explicit criteria?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "contentGenerator_run_{{rand}}"
+      ]
+    }
+  }
+}

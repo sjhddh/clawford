@@ -1,0 +1,54 @@
+{
+  "skillId": "email-access-check",
+  "displayName": "邮箱接入检查",
+  "description": "邮箱配置参谋的配套检查技能。邮箱接入完成后，实测收信、发信两个方向通不通：发一封测试信验证发送通道、查收测试信验证接收通道、核对延迟与报错，出「通过/不通过＋原因」的检查报告。只做检查，不做修复排障、不代写正文、不存信件内容、不碰机器人通道。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:email-access-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the generated content align with the requested scope and structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate output quality against explicit criteria?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "contentGenerator_run_{{rand}}"
+      ]
+    }
+  }
+}

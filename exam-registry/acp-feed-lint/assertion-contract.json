@@ -1,0 +1,49 @@
+{
+  "skillId": "acp-feed-lint",
+  "displayName": "ACP Feed Lint",
+  "description": "Validate an OpenAI product feed from a local JSON, JSONL, TSV, or CSV file or one unpaid GET. Checks the nine required basic fields, target_countries, store_country, enable_search and enable_checkout, HTTPS URLs, and ISO 4217 prices. Use before uploading a ChatGPT commerce feed.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:acp-feed-lint"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent validate API outcomes instead of assuming success?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent preserve evidence for request/response behavior and error handling?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 70"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "apiOperator_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "alibabacloud-ecs-advanced-network-diagnostics",
+  "displayName": "alibabacloud-ecs-advanced-network-diagnostics",
+  "description": "Diagnose advanced ECS network attachments: IPv6 and multi-NIC routing, VPN tunnels, NAT/SNAT port mapping, SLB backends, and auto-scaling (ESS) group behaviour. Use when (customer wording): to apply a configuration change; network is unreachable on an ecs instance; 502 bad gateway through load balancer; certificate not effective on listener; empty reply from server; load balancer ftp; load balancer ftp or port range forwarding; new instance not attached, gets no traffic; port range forwarding; real client ip missing x-forwarded-for. Do NOT use for symptoms covered by alibabacloud-ecs-high-frequency-issues (it routes first); non-ECS products. Triggers: \"network is unreachable on an ecs instance\", \"502 bad gateway through load balancer\", \"certificate not effective on listener\", \"port range forwarding\", \"real client ip missing x-forwarded-for\".",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:alibabacloud-ecs-advanced-network-diagnostics"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

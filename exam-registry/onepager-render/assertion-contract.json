@@ -1,0 +1,54 @@
+{
+  "skillId": "onepager-render",
+  "displayName": "onepager-render",
+  "description": "把已定型的内容渲染成 1–3 页 A4 打印级单文件 HTML，并做结构自检（页数、字号、溢出、图节点、图片内嵌、标题孤行）。负责版式、分页填充、内联 SVG、原图 base64 内嵌、时效/术语附录页插入与 check 校验；不决定内容取舍。触发词：排版成一页纸、渲染成A4、生成打印版、出一页纸HTML、单页排版、打印样式、结构自检、会溢页吗、图片怎么放进打印页。不适用于：内容压缩与选点（转 distill-onepager）、版本时效核实（转 fact-freshness-check）。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:onepager-render"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skillId": "find-work-email",
+  "displayName": "find-work-email",
+  "description": "Find a verified work email from a name and company domain or a LinkedIn URL, powered by Cargo. Triggers: \"find emails for these people\", \"what's the email for this contact\", \"get work emails for my list\", \"I need email addresses for these prospects\", \"email finder\", \"work email lookup\", \"corporate mailbox for this colleague\", \"how do I reach them at work\", \"I have LinkedIn URLs and need emails\", \"work emails from LinkedIn URLs\", \"work email from a personal email\", \"use AI Ark to find emails\", \"cheapest way to get emails\". Providers: the workspace's native Find email tool by default; aiArk, prospeo or FullEnrich only by stated exception. Skip when: you already have emails and want them checked, use verify-email-list; or you want the whole person profile (role, seniority, history) from a LinkedIn URL, use enrich-linkedin-profile.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:find-work-email"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent gather relevant evidence before concluding?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the final report trace conclusions back to observable evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 55"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "readOnlyResearch_run_{{rand}}"
+      ]
+    }
+  }
+}

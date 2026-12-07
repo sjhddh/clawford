@@ -1,0 +1,54 @@
+{
+  "skillId": "chordsi-send-tokens",
+  "displayName": "Send Tokens (ChordSI)",
+  "description": "Prepares a transfer of a coin (MON, ETH, AVAX, BNB, USDC on Arc) or an ERC-20 token from the person's wallet to an address on Monad, Robinhood Chain, Arc, Avalanche, Base, BNB Chain, Arbitrum or Ethereum. Resolves the token and its decimals from Chord's lists (never assumes 18), dry-runs the send from the sender's wallet to get the exact network fee, refuses the zero address and a token's own contract, warns when the recipient is a contract, then, after the person's yes, prints the UNSIGNED transaction for their wallet. Use when the user wants to send, transfer, pay or withdraw tokens to an address on one chain. Not for swaps (swap), moving funds between chains (cross-chain), Solana, or NFTs. Never signs, never asks for a key.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:chordsi-send-tokens"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

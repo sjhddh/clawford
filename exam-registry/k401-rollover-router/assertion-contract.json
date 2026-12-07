@@ -1,0 +1,54 @@
+{
+  "skillId": "k401-rollover-router",
+  "displayName": "k401-rollover-router",
+  "description": "Old-401(k) decision engine for job changers — leave it, roll to an IRA, roll to the new plan, or convert to Roth. Compounds the fee-drag difference between plan and IRA over your real horizon, prices a Roth conversion at your actual marginal bracket, encodes the indirect-rollover 20%-withholding trap, the 60-day window, the age-55 separator rule vs 59½, and ERISA creditor-protection differences. Ends the \"I have three old 401(k)s and no idea\" freeze.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:k401-rollover-router"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

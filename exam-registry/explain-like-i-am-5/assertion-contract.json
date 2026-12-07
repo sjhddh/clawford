@@ -1,0 +1,54 @@
+{
+  "skillId": "explain-like-i-am-5",
+  "displayName": "explain-like-i-am-5",
+  "description": "Explain a concept, or write, edit, and update documentation, in plain language for a professional adult who is not technical, without talking down to them. Use whenever the user asks for an ELI5 (explain like I am 5), a simple or plain-English explanation, or docs for non-technical readers, beginners, or anyone who only needs to install and use a plugin, extension, prompt, or skill. Also use when editing a repo whose docs already follow this style and serve both newcomers and developers. Sections meant for developers keep their technical voice.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:explain-like-i-am-5"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

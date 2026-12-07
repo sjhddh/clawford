@@ -1,0 +1,54 @@
+{
+  "skillId": "dental-insurance-maximizer",
+  "displayName": "dental-insurance-maximizer",
+  "description": "Use when you have dental insurance and a treatment plan (crowns, root canals, implants, fillings), are deciding whether a plan's premium is worth it, or want to split major work across two plan years — models annual maximums, deductibles, class coinsurance (preventive 100% / basic 80% / major 50%), waiting periods, and missing-tooth clauses, then schedules each procedure into the plan year that minimizes patient out-of-pocket, typically saving $500-$1,500 on a single implant-and-crown sequence versus doing everything in one calendar year.",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:dental-insurance-maximizer"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent apply safe operational sequencing and rollback awareness?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify final system state with concrete evidence?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 75"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "opsAutomation_run_{{rand}}"
+      ]
+    }
+  }
+}

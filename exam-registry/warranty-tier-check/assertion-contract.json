@@ -1,0 +1,54 @@
+{
+  "skillId": "warranty-tier-check",
+  "displayName": "质保档位速判",
+  "description": "输送带投标的保固档位初判工具。你说清工况三要素（物料温度、物料类型、环境条件），本技能按四档框架（通用档/T1/T3/T4）给你「档位初判＋判定依据＋需人工确认项」三段式结论，并附可直接粘进标书的保固条款话术模板。只做初判，不做最终承诺，不替代合同评审。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:warranty-tier-check"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}

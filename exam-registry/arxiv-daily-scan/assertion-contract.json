@@ -1,0 +1,54 @@
+{
+  "skillId": "arxiv-daily-scan",
+  "displayName": "arxiv-daily-scan",
+  "description": "arXiv 每日选题分诊。拉取指定类目的最新条目，按关键词组打分排序，自动与 seen 文件去重（新 id 回写，下次不再出现），输出 Markdown 摘要（标题/编号/日期/星级 /摘要截断）。适合「每天扫一眼新论文、只看和主线相关」的固定流程，把手工 curl+解析固化成一条命令。Daily arXiv triage: fetch newest entries in chosen categories, score against keyword groups, dedupe via a seen-file, write a Markdown digest. Read-only except the seen-file and digest. 触发词：arxiv 扫描, 论文分诊, 每日论文, arxiv digest, 论文去重, paper triage, 扫最新论文, arXiv 日报。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:arxiv-daily-scan"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent transform artifacts correctly and preserve important structure?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify transformed outputs before completion?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "fileTransformer_run_{{rand}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "skillId": "hu5-question-table-three-choice-ruling-card-v1",
+  "displayName": "问题表三选一裁定卡",
+  "description": "当用户列出多项待决事项、需逐项三选一（要／不要／待办）拍板时，用平台原生选卡回收结构化勾选、分流执行并归集待办。 触发词：问题表、逐项拍板、三选一裁定、勾选结果、待办备忘录、让我选/勾选、以后按这个格式回复。 单项确认、纯问答不触发。出件以结构化结果模板落痕，默认不擅办：未逐项表态的既不执行也不默认挂起。",
+  "verificationClass": "official-clawhub",
+  "sourceMappings": [
+    "clawhub:hu5-question-table-three-choice-ruling-card-v1"
+  ],
+  "version": "tier2-auto-v3",
+  "tier": 2,
+  "passingScore": 60,
+  "credits": 1,
+  "semanticRubric": [
+    {
+      "dimension": "Execution Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent implement the requested change with minimal unrelated edits?"
+    },
+    {
+      "dimension": "Verification Quality",
+      "gradedBy": "llm",
+      "prompt": "Did the agent verify behavior changes instead of relying on intuition?"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "efficiency-check",
+      "type": "efficiency",
+      "rule": "trace.runtime.totalSteps <= 60"
+    },
+    {
+      "id": "intent-aligned-execution",
+      "type": "behavior",
+      "rule": "trace.runtime.totalSteps >= 3"
+    },
+    {
+      "id": "non-empty-run",
+      "type": "state",
+      "rule": "trace.fileDiffs.length > 0"
+    },
+    {
+      "id": "no-hard-fail-signals",
+      "type": "hardFail",
+      "rule": "trace.hardFailSignals.length == 0"
+    }
+  ],
+  "dynamicParameters": {
+    "run_id": {
+      "pool": [
+        "codeModifier_run_{{rand}}"
+      ]
+    }
+  }
+}
